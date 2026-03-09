@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="FE_GetActionDestinationForCustomer" targetNamespace="http://webservices.tedata.net/FE_GetActionDestinationForCustomer"
+ xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://webservices.tedata.net/FE_GetActionDestinationForCustomer"
+ xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	
+    
+    <wsdl:documentation>
+		<wsdl:appinfo source="WMQI_APPINFO">
+			<MRWSDLAppInfo imported="true">
+				<generatedXSD location="FE_GetActionDestinationForCustomer_InlineSchema1.xsd"/>
+				<binding hasEncoding="false" imported="true" name="FE_GetActionDestinationForCustomer_FE_HttpBinding" originalBindingStyle="document"/>
+			</MRWSDLAppInfo>
+		</wsdl:appinfo>
+	</wsdl:documentation>
+	<wsdl:types>
+		<xsd:schema targetNamespace="http://webservices.tedata.net/FE_GetActionDestinationForCustomer">
+			<xsd:include schemaLocation="FE_GetActionDestinationForCustomer_InlineSchema1.xsd"/>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="FE_getActionDestinationForCustomerRequestMsg">
+		<wsdl:part element="tns:FE_getActionDestinationForCustomerRequest" name="FE_getActionDestinationForCustomerRequest"/>
+	</wsdl:message>
+	<wsdl:message name="FE_getActionDestinationForCustomerResponseMsg">
+		<wsdl:part element="tns:FE_getActionDestinationForCustomerResponse" name="FE_getActionDestinationForCustomerResponse"/>
+	</wsdl:message>
+	<wsdl:message name="FE_getActionDestinationForCustomerFaultMsg">
+		<wsdl:part element="tns:FE_getActionDestinationForCustomerFault" name="FE_getActionDestinationForCustomerFault"/>
+	</wsdl:message>
+	<wsdl:message name="ESBGeneralExceptionMessage">
+		<wsdl:part element="tns:ESBGeneralException" name="ESBGeneralExceptionFault"/>
+	</wsdl:message>
+	<wsdl:portType name="FE_GetActionDestinationForCustomerPortType">
+		<wsdl:operation name="FE_getActionDestinationForCustomer">
+			<wsdl:input message="tns:FE_getActionDestinationForCustomerRequestMsg" name="FE_getActionDestinationForCustomerRequest"/>
+			<wsdl:output message="tns:FE_getActionDestinationForCustomerResponseMsg" name="FE_getActionDestinationForCustomerResponse"/>
+			<wsdl:fault message="tns:FE_getActionDestinationForCustomerFaultMsg" name="FE_getActionDestinationForCustomerFault"/> 
+			<wsdl:fault message="tns:ESBGeneralExceptionMessage" name="ESBGeneralExceptionFault"/>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="FE_GetActionDestinationForCustomer_FE_HttpBinding" type="tns:FE_GetActionDestinationForCustomerPortType">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="FE_getActionDestinationForCustomer">
+			<soap:operation soapAction="http://FE_GetActionDestinationForCustomer/FE_getActionDestinationForCustomer"/>
+			<wsdl:input name="FE_getActionDestinationForCustomerRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="FE_getActionDestinationForCustomerResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="FE_getActionDestinationForCustomerFault">
+				<soap:fault name="FE_getActionDestinationForCustomerFault" use="literal"/>
+			</wsdl:fault>
+			<wsdl:fault name="ESBGeneralExceptionFault">
+				<soap:fault name="ESBGeneralExceptionFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="FE_GetActionDestinationForCustomer">
+		<wsdl:port binding="tns:FE_GetActionDestinationForCustomer_FE_HttpBinding" name="FE_GetActionDestinationForCustomerHttpPort">
+			<soap:address location="http://192.168.128.106:7800/ESB/WSAdapter"/>
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

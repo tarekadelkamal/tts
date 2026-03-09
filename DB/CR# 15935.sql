@@ -1,0 +1,2 @@
+INSERT INTO aims_saved_searches (user, search_name, search_description, saved_search_sql, application)
+VALUES ('All', 'Business Support - AFMIC', 'Business Support - AFMIC', 'SELECT item_id, item_title,custom_field_3,custom_field_22,custom_field_18,create_date,user_security,creator_security,custom_field_36,item_type_id FROM aims_items WHERE group_security = "33"  AND custom_field_3 = "Waiting for response"  AND custom_field_36="AFMIC"', 'app_oneorzerohelpdesk_main')

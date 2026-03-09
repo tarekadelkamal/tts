@@ -1,0 +1,1 @@
+ALTER TABLE modules_rules MODIFY rule_slug varchar(30) null;

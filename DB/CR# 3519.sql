@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_core_log` ADD INDEX (`create_date` );

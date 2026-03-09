@@ -1,0 +1,1 @@
+DELETE FROM modules_rules WHERE rule_name = 'change priority permission - detractor';

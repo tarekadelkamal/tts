@@ -1,0 +1,15 @@
+.close > span {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+}
+
+.modal-header > h5 {
+    color: #000000 !important;
+    font-size: 14px !important;
+}
+
+#item_id_span {
+    color: #337ab7;
+    font-size: 21px;
+}
+  

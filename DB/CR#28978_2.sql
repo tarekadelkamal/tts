@@ -1,0 +1,1 @@
+UPDATE `modules_rules` SET `active`='0' WHERE (`id`='71') LIMIT 1;

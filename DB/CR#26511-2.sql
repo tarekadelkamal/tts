@@ -1,0 +1,1 @@
+UPDATE `report_parameters` SET `status`='{\"0\":\"Waiting for response\",\"1\":\"FTTH-Returned From FCC\",\"2\":\"Pending Schedule\"}' WHERE (`id`='11') LIMIT 1;

@@ -1,0 +1,367 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><title>Installation Instructions</title>
+<meta http-equiv="Content-Style-Type" content="text/css">
+<style type="text/css"><!--
+body {
+  margin: 5px 5px 5px 5px;
+  background-color: #ffffff;
+}
+/* ========== Text Styles ========== */
+hr { color: #000000}
+body, table /* Font Style */
+{
+ font-size: 10pt;
+ font-family: 'Arial', 'Helvetica', sans-serif;
+ font-style: normal;
+ font-weight: normal;
+ color: #000000;
+ text-decoration: none;
+}
+span.rvts1 /* Heading */
+{
+ font-weight: bold;
+ color: #0000ff;
+}
+span.rvts2 /* Subheading */
+{
+ font-weight: bold;
+ color: #000080;
+}
+span.rvts3 /* Keywords */
+{
+ font-style: italic;
+ color: #800000;
+}
+a.rvts4, span.rvts4 /* Jump 1 */
+{
+ color: #008000;
+ text-decoration: underline;
+}
+a.rvts5, span.rvts5 /* Jump 2 */
+{
+ color: #008000;
+ text-decoration: underline;
+}
+span.rvts6 /* Font Hint */
+{
+ color: #a0a0a0;
+}
+span.rvts7 /* Font Hint Title */
+{
+ font-size: 15pt;
+ font-family: 'Tahoma', 'Geneva', sans-serif;
+ font-weight: bold;
+ color: #696969;
+}
+span.rvts8 /* Font Hint Bold */
+{
+ font-weight: bold;
+ color: #a0a0a0;
+}
+span.rvts9 /* Font Hint Italic */
+{
+ font-style: italic;
+ color: #a0a0a0;
+}
+span.rvts10
+{
+ font-weight: bold;
+}
+span.rvts11
+{
+ font-weight: bold;
+ text-decoration: underline;
+}
+span.rvts12
+{
+ text-decoration: underline;
+}
+span.rvts13
+{
+ font-weight: bold;
+ color: #ff0000;
+}
+span.rvts14
+{
+ font-size: 8pt;
+ font-weight: bold;
+}
+span.rvts15
+{
+ font-size: 8pt;
+ font-weight: bold;
+ color: #ff0000;
+}
+span.rvts16
+{
+ font-size: 8pt;
+ font-style: italic;
+ font-weight: bold;
+ text-decoration: underline;
+}
+span.rvts17
+{
+ font-size: 8pt;
+ font-style: italic;
+}
+a.rvts18, span.rvts18
+{
+ text-decoration: underline;
+}
+a.rvts18:hover { color: #0000ff; }
+span.rvts19
+{
+ font-family: 'Verdana', 'Geneva', sans-serif;
+}
+span.rvts20
+{
+ font-family: 'Verdana', 'Geneva', sans-serif;
+}
+a.rvts21, span.rvts21
+{
+ font-weight: bold;
+ color: #0000ff;
+ text-decoration: underline;
+}
+a.rvts21:hover { color: #0000ff; }
+span.rvts22 /* Font Style */
+{
+ font-size: 16pt;
+ font-family: 'Segoe UI';
+ color: #ffffff;
+}
+span.rvts23 /* Font Style */
+{
+ font-family: 'MS Sans Serif', 'Geneva', sans-serif;
+ color: #808080;
+}
+/* ========== Para Styles ========== */
+p,ul,ol /* Paragraph Style */
+{
+ text-align: left;
+ text-indent: 0px;
+ padding: 0px 0px 0px 0px;
+ margin: 0px 0px 0px 0px;
+}
+.rvps1 /* Centered */
+{
+ text-align: center;
+}
+.rvps2
+{
+ margin: 0px 0px 0px 24px;
+}
+.rvps3
+{
+ margin: 0px 0px 0px 48px;
+}
+.rvps4 /* Paragraph Style */
+{
+ background: #9fbed0;
+ padding: 5px 5px 2px 5px;
+ margin: -5px -5px 18px -5px;
+}
+.rvps5 /* Paragraph Style */
+{
+ text-align: center;
+ background: #e4e4e4;
+ margin: 20px 0px 0px 0px;
+}
+--></style>
+<script type="text/javascript">if(top.frames.length == 0) { top.location.href="../start_here.htm?NewInstallationInstructions.html"; }</script>
+<meta name="generator" content="HelpNDoc Standard Edition"></head>
+<body>
+
+<p class=rvps4><span class=rvts22>New Installation Instructions</span></p>
+<p>Installing the OneOrZero AIMS software requires that your server environment is setup, including PHP and MySQL support.&nbsp; You can find tutorials for PHP installation here: <a class=rvts18 href="http://php.net/manual/en/install.php" target="_blank">http://php.net/manual/en/install.php.</a>&nbsp; You can fine tutorials for MySQL installation here: <a class=rvts18 href="http://dev.mysql.com/doc/refman/5.1/en/installing.html" target="_blank">http://dev.mysql.com/doc/refman/5.1/en/installing.html</a></p>
+<p><br></p>
+<p>If you have problems making your PHP and MySQL environments work together, we suggest using Google to search for 'install php mysql' where you will find many tutorials.</p>
+<p><br></p>
+<p>Assuming PHP and MySQL are installed you now begin the OneOrZero AIMS installation...</p>
+<p><br></p>
+<p><br></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=1><span class=rvts11>Creating The OneOrZero AIMS Database</span>
+<br><span class=rvts10></span>
+<br>We recommend you install a web or GUI based tool to administrate your MySQL database and recommend PHPMyAdmin, an excellent web based administration tool which can be found here: <a class=rvts18 href="http://www.phpmyadmin.net/" target="_blank">http://www.phpmyadmin.net/</a>
+<br>
+<br>You must create a database using the character set UTF-8 with collation utf8_general_ci.
+<br>
+<br>If you do not have an administration tool installed you can run the following commands from your mysql command line tool:
+<br><br></li>
+</ol>
+<p class=rvps2><span class=rvts19>create database &lt;enter database name here&gt; default character set utf8 collate utf8_general_ci;</span></p>
+<p class=rvps2><span class=rvts19>grant all privileges on &lt;enter database name here&gt;.* to user@yourhost identified by </span><span class=rvts20>&#8216;</span><span class=rvts19>password</span><span class=rvts20>&#8217;</span><span class=rvts19>;</span></p>
+<p class=rvps2><span class=rvts19></span>
+<br><span class=rvts19>For example;</span></p>
+<p class=rvps2><span class=rvts19></span>
+<br><span class=rvts19>create database oozaims default character set utf8 collate utf8_general_ci;</span></p>
+<p class=rvps2><span class=rvts19>grant all privileges on oozaims.* to root@localhost identified by </span><span class=rvts20>&#8216;</span><span class=rvts19>mypassword</span><span class=rvts20>&#8217;</span><span class=rvts19>;</span></p>
+<p class=rvps2><span class=rvts19><br></span></p>
+<p class=rvps2><span class=rvts19>The user accessing the OneOrZero AIMS database must have create table rights during the installation, and create column rights during normal operation along with normal access rights such as insert, update, delete and select.&nbsp; The example above grants ALL rights to the user.</span></p>
+<p class=rvps2><span class=rvts19><br></span></p>
+<p class=rvps2><span class=rvts19>Remember the password that has been granted rights to this database for future steps.</span></p>
+<p><span class=rvts12><br></span></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=2><span class=rvts11>Downloading The OneOrZero AIMS</span>
+<br><span class=rvts10></span>
+<br>The OneOrZero AIMS zip file (compressed installation files) is available in the members download area which you can find here: <a class=rvts18 href="http://www.oneorzero.com/index.php?controller=main_membership&option=member_downloads" target="_blank">http://www.oneorzero.com/index.php?controller=main_membership&amp;option=member_downloads</a>
+<br><br></li>
+<li value=3><span class=rvts11>Extracting (Unzipping) The OneOrZero AIMS Package</span>
+<br><span class=rvts10></span>
+<br>As the OneOrZero AIMS package is a zip file you will need a program such as WinZip or 7-Zip to extract or un-compress the file.&nbsp; 
+<br>
+<br>You will need to extract the contents of the zip file to the location on your web server where your web files are stored (also called the document root of your web server).&nbsp; 
+<br>
+<br>You may find to access the OneOrZero AIMS website you will have to enter a slightly different address in your web browser, depending on how you extracted the files to your web server:
+<br>
+<br>www.yourdomain.com/oozaims (extracting to a directory in your web servers document root) or www.yourdomain.com (extracting the contents to your document root)
+<br><br></li>
+<li value=4><span class=rvts11>Setting Up The OneOrZero AIMS Server Configuration File</span>
+<br><span class=rvts10></span>
+<br>We ship the OneOrZero AIMS zip file without a server settings file, and do this as if the OneOrZero AIMS detects no server settings file it will take you straight to the setup page.
+<br>
+<br>To begin step 1 of the installation, open the OneOrZero AIMS in your web browser.&nbsp; You should receive a popup message indicating you do not have a server settings file, and that you will now proceed to set one up as shown below:
+<br>
+<br><img border=0 alt="" hspace=1 vspace=1 src="img_2.jpg">
+<br>
+<br>Click <span class=rvts14>OK</span> to proceed to the setup page.
+<br><br></li>
+<li value=5><span class=rvts11>Check The OneOrZero AIMS Requirements</span>
+<br>
+<br>The setup page will show a list of requirements on the left hand side, and a setup section on the right hand side.&nbsp; Before proceeding to step 5 ensure that <span class=rvts14>ALL</span> System Requirements have green ticks next to them.&nbsp; If they are all ticked green, you may proceed to step 5, otherwise resolve this issues.
+<br>
+<br>Note: We utilise the PHP MySQL extension php_mysql rather than php_mysqli as php_mysql is distributed by default with PHP 4 and PHP 5.
+<br>
+<br>The setup page is shown in the image below:
+<br>
+<br><img border=0 alt="" hspace=1 vspace=1 src="img_3.jpg">
+<br><span class=rvts10><br></span></li>
+<li value=6><span class=rvts11>Entering Your Server Details</span>
+<br><span class=rvts10></span>
+<br>The setup page allows you to setup your MySQL database settings, the paths to your files and whether you will cache your template files.
+<br>
+<br>The OneOrZero AIMS requires you specify the location of your installation files as carried out in step 2 of this document, a location where you want the files that need write permissions to be located and a location for item attachments.&nbsp; The following table describes the permissions the user the web server server is running as will need for files and folders related to the OneOrZero AIMS installation.&nbsp; 
+<br><br></li>
+</ol>
+<div><table width="100%" border=1 cellpadding=1 cellspacing=0 style="border-color: #000000; border-style: solid;">
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid; background-color: #c0c0c0;">
+<p><span class=rvts10>Setup Page Settings</span></p>
+</td>
+<td style="border-color: #000000; border-style: solid; background-color: #c0c0c0;">
+<p><span class=rvts10>Location Recommendations (if applicable)</span></p>
+</td>
+<td style="border-color: #000000; border-style: solid; background-color: #c0c0c0;">
+<p><span class=rvts10>File and Folder Rights</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td height=18 style="border-color: #000000; border-style: solid;">
+<p>OneOrZero AIMS Install Path</p>
+</td>
+<td height=18 style="border-color: #000000; border-style: solid;"><br>
+</td>
+<td height=18 style="border-color: #000000; border-style: solid;">
+<p>Read and Execute (PHP files must be executable)</p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Attachments Path</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p>Store external to the web document root</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p>Read and Write</p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Application Configuration and Cache Writeable Directory</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p>Store external to the web document root</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p>Read, Write and Execute</p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>OneOrZero AIMS Configuration Directory</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p>N/A - cannot be moved</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p>Read and Write</p>
+</td>
+</tr>
+</table>
+</div>
+<p><br></p>
+<p class=rvps2>The <span class=rvts17>Cached Rendered Template Files</span> setting determines whether the theme template files are written and to a cache area once, and read from that location from then on.&nbsp; We recommend setting this to <span class=rvts14>On</span> to increase performance and ensure you can safely modify template files in the theme without affecting users.&nbsp; If you make any changes to the template files, either delete the associated file in the cache directory (which will be prefixed with <span class=rvts10>ca_</span>) or delete all files in the cache directory.</p>
+<p class=rvps2><br></p>
+<p class=rvps2>Enter your MySQL server host name (the name of the server where MySQL is located), the name of the database you created in Step 1 and the username and password used to access the OneOrZero AIMS database.</p>
+<p class=rvps2><br></p>
+<p class=rvps2>When all settings have been entered click the <span class=rvts14>Step 1: Create OneOrZero AIMS Server Settings File</span> button to create the settings file.&nbsp; If you have missed any fields or entered incorrectly formatted information you will be prompted to correct the errors.</p>
+<p class=rvps2><br></p>
+<p class=rvps2>When you have successfully saved your settings file you will be returned to the same page with the a new button shown - <span class=rvts14>Step 2: Build OneOrZero AIMS Tables</span>.&nbsp; 
+<br><br></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=7><span class=rvts11>Building The OneOrZero AIMS Database Tables</span>
+<br><br></li>
+</ol>
+<p class=rvps2>Before proceeding to building the OneOrZero AIMS tables, ALL ticks in the sections 'OneOrZero Directories Writeable', 'OneOrZero AIMS Server Settings File' and 'PHP Requirements' must be green as shown in the image below:
+<br><br></p>
+<p class=rvps2><img border=0 alt="" hspace=1 vspace=1 src="img_4.jpg">
+<br>
+<br>If all ticks are green click the <span class=rvts14>Step 2: Build OneOrZero AIMS Tables</span> to build the database tables, and load the database with the default OneOrZero AIMS configuration.&nbsp; A popup message will be displayed, asking if you are sure if you wish to continue, click <span class=rvts14>OK</span>:
+<br>
+<br><img border=0 alt="" hspace=1 vspace=1 src="img_5.jpg"></p>
+<p class=rvps2>
+<br>If your database was correctly setup with the default data you will be taken to the page below:
+<br>
+<br><img border=0 alt="" hspace=1 vspace=1 src="img_6.jpg"></p>
+<p class=rvps2><br></p>
+<p class=rvps2>The OneOrZero AIMS software is now setup.&nbsp; </p>
+<p class=rvps2><br></p>
+<p class=rvps2>The default global administrative login is <span class=rvts14>Administrator</span> with the password <span class=rvts14>password</span>.&nbsp; <span class=rvts15>We recommend you change this immediately.</span></p>
+<p class=rvps2><span class=rvts13><br></span></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=8><span class=rvts11>Deleting The OneOrZero AIMS Setup Directory</span></li>
+</ol>
+<p class=rvps2><span class=rvts10><br></span></p>
+<p class=rvps2>You will now need to delete the <span class=rvts14>setup</span> directory in your OneOrZero AIMS installation directory.&nbsp; If you do not, when you open your OneOrZero AIMS website you will shown the following message until the directory is deleted:
+<br>
+<br><img border=0 alt="" hspace=1 vspace=1 src="img_7.jpg"></p>
+<p class=rvps2><br></p>
+<p class=rvps2>Note: You can manage your server settings by going to the <span class=rvts14>Administration &gt; System Settings &gt; AIMS Server Settings</span> section of the OneOrZero AIMS after logging in as <span class=rvts14>Administrator</span>.</p>
+<p class=rvps2><span class=rvts11><br></span></p>
+<p class=rvps2><span class=rvts11><br></span></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=9><span class=rvts11>Welcome To The OneOrZero AIMS!</span>
+<br><span class=rvts11><br></span></li>
+</ol>
+<p class=rvps2>You can now open your website by clicking one of the listed links on the setup confirmation page i.e. <span class=rvts16>OneOrZero AIMS Home Page</span>.&nbsp;&nbsp; </p>
+<p class=rvps2><br></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=10><span class=rvts11>Configuring Your AIMS System</span>
+<br><span class=rvts11><br></span></li>
+</ol>
+<p class=rvps2>The OneOrZero User and Administration Manual will assist you in configuring the following sections of the OneOrZero AIMS:</p>
+<ul style="text-indent: 0px; margin-left: 24px; list-style-position: outside;"><ul style="text-indent: 0px; margin-left: 48px; list-style-position: outside;">
+<li class=rvps3 style="margin-left: 0">System&nbsp; and application settings</li>
+<li class=rvps3 style="margin-left: 0">Security</li>
+<li class=rvps3 style="margin-left: 0">Items: Item types and custom fields</li>
+<li class=rvps3 style="margin-left: 0">Actions</li>
+<li class=rvps3 style="margin-left: 0">Saved searches</li>
+</ul></ul>
+<p class=rvps3><br></p>
+<p class=rvps2>The latest version of the manual is available online <a class=rvts21 href="http://oneorzero.com/documentation/user_and_administrator_manual/start_here.htm" target="_blank">here</a></p>
+<p class=rvps2><br></p>
+<p class=rvps5><span class=rvts23>Copyright © 2009 - Adam Hall (OneOrZero)</span></p>
+
+</body></html>

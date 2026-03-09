@@ -1,0 +1,1 @@
+insert into aims_services (id,name,type,app_name) values('9','archiveFccTicket',1,'FCC')

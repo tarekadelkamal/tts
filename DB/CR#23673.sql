@@ -1,0 +1,1 @@
+UPDATE `aims_saved_searches` SET `saved_search_sql` = 'SELECT item_id, item_title,custom_field_3,custom_field_22,custom_field_30,custom_field_18,create_date,user_security,creator_security,custom_field_36,item_type_id,custom_field_31 FROM aims_items WHERE group_security = ''49''  AND custom_field_3 != ''Closedd''' WHERE `aims_saved_searches`.`search_id` =11 LIMIT 1 ;

@@ -1,0 +1,1 @@
+UPDATE `aims_items` SET `custom_field_54`='' WHERE `custom_field_54` = '0';

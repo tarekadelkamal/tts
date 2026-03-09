@@ -1,0 +1,1 @@
+UPDATE `modules_rules` SET `action_name` = 'searches/group_search', `type` = 1 WHERE `id` = 48

@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema targetNamespace="http://webservices.tedata.net" xmlns="http://www.w3.org/2001/XMLSchema"
+	xmlns:this="http://webservices.tedata.net" xmlns:tm="http://webservices.tedata.net/V1/TEDATACommonTypes"
+	xmlns:ibmSchExtn="http://www.ibm.com/schema/extensions">
+
+	<import namespace="http://webservices.tedata.net/V1/TEDATACommonTypes"
+		schemaLocation="TEDATA_CommonTypes.xsd" />
+
+	<!-- +++++++++++++++++++++++++++++++ Basic Types +++++++++++++++++++++++++++++++ -->
+
+	<complexType name="TicketInfo_Type">
+		<sequence>
+			<element name="ticketId" type="this:TicketId_Type" />
+			<element name="subscriberId" type="this:SubscriberId_Type" />
+			<element name="ticketTitle" type="string" minOccurs="0" />
+			<element name="ticketDescription" type="string" />
+			<element name="problemType" type="this:ProblemType_Type" />
+			<element name="ticketStatus" type="string" minOccurs="0" />
+			<element name="ticketSource" type="this:SystemId_Type"
+				minOccurs="0" />
+			<element name="dslamPortInfo" type="this:DSLAMPortInfo_Type"
+				minOccurs="0" />
+			<element name="MobileNo" type="string" minOccurs="0" />
+			<element name="SecondaryTelephoneNo" type="string" minOccurs="0" />
+		</sequence>
+	</complexType>
+
+	<complexType name="PhoneNumber_Type">
+		<sequence>
+			<element name="areaCode" type="tm:areaCode_Type" />
+			<element name="localNumber" type="tm:adslPhoneNumber_Type" />
+		</sequence>
+	</complexType>
+
+	<complexType name="SubscriberId_Type">
+		<choice>
+			<element name="adslPhoneNumber" type="this:PhoneNumber_Type" />
+			<element name="customerNumber" type="tm:customerNumber_Type" />
+		</choice>
+	</complexType>
+
+	<complexType name="TicketId_Type">
+		<sequence>
+			<element name="id" type="string" />
+			<element name="systemId" type="this:SystemId_Type" /> <!-- trouble ticketing system identifier that generated this ticket ID/number -->
+		</sequence>
+	</complexType>
+
+	<complexType name="DSLAMPortInfo_Type">
+		<sequence>
+			<element name="exchangeId" type="string" />
+			<element name="dslamNo" type="string" />
+			<element name="cardNo" type="string" />
+			<element name="portNo" type="string" />
+			<element name="frame" type="string" />
+			<element name="dslamType" type="string" />
+		</sequence>
+	</complexType>
+
+	<simpleType name="ProblemType_Type">
+		<restriction base="string">
+			<enumeration value="Data and Voice Down" />
+			<enumeration value="Voice Down" />
+			<enumeration value="Data Down" />
+			<enumeration value="CCVIP Data Unstable" />
+			<enumeration value="Wrong Card and Port" />
+			<enumeration value="Voice Overlapping" />
+			<enumeration value="Cross Connection" />
+			<enumeration value="Change Frame" /> <!-- TODO to be confirmed with team -->
+		</restriction>
+	</simpleType>
+
+	<simpleType name="FCCTicketStatus_Type">
+		<restriction base="int">
+			<enumeration value="-7" /> 	<!-- Complain number NOT EXIST -->
+			<enumeration value="4" />	<!-- Complain CLOSED (close code included) -->
+			<enumeration value="8" />	<!-- Complain DISPATCHED -->
+			<enumeration value="0" />	<!-- Complain INPROGRESS -->
+		</restriction>
+	</simpleType>
+
+	<simpleType name="CloseCode_Type">
+		<restriction base="int">
+			<enumeration value="1" />
+			<enumeration value="2" />
+			<enumeration value="8" />
+			<enumeration value="9" />
+			<enumeration value="10" />
+			<enumeration value="11" />
+			<enumeration value="12" />
+			<enumeration value="13" />
+			<enumeration value="14" />
+			<enumeration value="15" />
+			<enumeration value="17" />
+			<enumeration value="18" />
+			<enumeration value="19" />
+			<enumeration value="20" />
+			<enumeration value="22" />
+			<enumeration value="23" />
+			<enumeration value="24" />
+			<enumeration value="25" />
+			<enumeration value="26" />
+			<enumeration value="27" />
+			<enumeration value="28" />
+			<enumeration value="29" />
+			<enumeration value="30" />
+			<enumeration value="32" />
+			<enumeration value="52" />
+		</restriction>
+	</simpleType>
+
+	<simpleType name="SystemId_Type">
+		<restriction base="string">
+			<enumeration value="FCC" />
+			<enumeration value="TTS" />
+			<enumeration value="SSP" /> <!-- for future use -->
+		</restriction>
+	</simpleType>
+
+	<complexType name="Status_Type">
+		<sequence>
+			<element name="statusCode" type="string" />
+			<element name="statusDesc" type="string" minOccurs="0" />
+		</sequence>
+	</complexType>
+
+	<!-- +++++++++++++++++++++++++ Request & Response Types +++++++++++++++++++++++++ -->
+
+	<complexType name="MsgRqHdr_Type">
+		<sequence>
+			<element name="RqUID" type="string" minOccurs="1" />
+			<element name="ChannelId" type="this:SystemId_Type"
+				minOccurs="1" />
+			<element name="ClientDt" type="dateTime" minOccurs="0" /> <!-- timestamp captured at request initiator system, with format 'YYYY-MM-DDThh:mm:ss', 
+				where 'T' indicates the start of the time section -->
+		</sequence>
+	</complexType>
+
+	<complexType name="MsgRsHdr_Type">
+		<sequence>
+			<element name="RqUID" type="string" minOccurs="1" />
+			<element name="statusCode" type="string" />
+			<element name="statusDesc" type="string" minOccurs="0" />
+		</sequence>
+	</complexType>
+
+	<complexType name="RequestMsg_Type">
+		<sequence>
+			<element name="msgRqHdr" type="this:MsgRqHdr_Type" />
+		</sequence>
+	</complexType>
+
+	<complexType name="ResponseMsg_Type">
+		<sequence>
+			<element name="msgRsHdr" type="this:MsgRsHdr_Type" />
+		</sequence>
+	</complexType>
+
+	<complexType name="CreateFCCTicketRequest_Type">
+		<complexContent>
+			<extension base="this:RequestMsg_Type">
+				<sequence>
+					<element name="ticketInfo" type="this:TicketInfo_Type" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="CreateFCCTicketResponse_Type">
+		<complexContent>
+			<extension base="this:ResponseMsg_Type">
+				<sequence>
+					<element name="fccTicketId" type="this:TicketId_Type" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="UpdateFCCTicketNoteRequest_Type">
+		<complexContent>
+			<extension base="this:RequestMsg_Type">
+				<sequence>
+					<element name="ticketId" type="this:TicketId_Type" />
+					<element name="note" type="string" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="UpdateFCCTicketNoteResponse_Type">
+		<complexContent>
+			<extension base="this:ResponseMsg_Type">
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="UpdateFCCTicketRequest_Type">
+		<complexContent>
+			<extension base="this:RequestMsg_Type">
+				<sequence>
+					<element name="ttsTicketId" type="this:TicketId_Type" />
+					<element name="closeCode" type="this:CloseCode_Type" />
+					<element name="logDescription" type="string" minOccurs="0" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="UpdateFCCTicketResponse_Type">
+		<complexContent>
+			<extension base="this:ResponseMsg_Type">
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="CloseFCCTicketRequest_Type">
+		<complexContent>
+			<extension base="this:RequestMsg_Type">
+				<sequence>
+					<element name="ticketId" type="this:TicketId_Type" />
+					<element name="customerNoAnswerFlag" type="boolean" />
+					<element name="interruptFlag" type="boolean" />
+					<element name="closeCode" type="this:CloseCode_Type" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="CloseFCCTicketResponse_Type">
+		<complexContent>
+			<extension base="this:ResponseMsg_Type">
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="ReopenFCCTicketRequest_Type">
+		<complexContent>
+			<extension base="this:RequestMsg_Type">
+				<sequence>
+					<element name="ticketId" type="this:TicketId_Type" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="ReopenFCCTicketResponse_Type">
+		<complexContent>
+			<extension base="this:ResponseMsg_Type">
+			</extension>
+		</complexContent>
+	</complexType>
+
+
+	<complexType name="CheckTicketStatusRequest_Type">
+		<complexContent>
+			<extension base="this:RequestMsg_Type">
+				<sequence>
+					<element name="TicketNumber" type="string" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="CheckTicketStatusResponse_Type">
+		<complexContent>
+			<extension base="this:ResponseMsg_Type">
+				<sequence>
+					<element name="Ticket_Status" type="string" />
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="Archive_FCC_TicketRequest_Type">
+		<complexContent>
+			<extension base="this:RequestMsg_Type">
+				<sequence>
+					<element name="FCC_Ticket_Number" type="string" minOccurs="0" />
+
+				</sequence>
+			</extension>
+		</complexContent>
+	</complexType>
+
+	<complexType name="Archive_FCC_TicketResponse_Type">
+
+		<complexContent>
+			<extension base="this:ResponseMsg_Type">
+			</extension>
+		</complexContent>
+	</complexType>
+ 
+
+	<element ibmSchExtn:docRoot="true" name="createFCCTicketRequest"
+		type="this:CreateFCCTicketRequest_Type" />
+	<element ibmSchExtn:docRoot="true" name="createFCCTicketResponse"
+		type="this:CreateFCCTicketResponse_Type" />
+	<element ibmSchExtn:docRoot="true" name="updateFCCTicketNoteRequest"
+		type="this:UpdateFCCTicketNoteRequest_Type" />
+	<element ibmSchExtn:docRoot="true" name="updateFCCTicketNoteResponse"
+		type="this:UpdateFCCTicketNoteResponse_Type" />
+	<element ibmSchExtn:docRoot="true" name="updateFCCTicketRequest"
+		type="this:UpdateFCCTicketRequest_Type" />
+	<element ibmSchExtn:docRoot="true" name="updateFCCTicketResponse"
+		type="this:UpdateFCCTicketResponse_Type" />
+	<element ibmSchExtn:docRoot="true" name="closeFCCTicketRequest"
+		type="this:CloseFCCTicketRequest_Type" />
+	<element ibmSchExtn:docRoot="true" name="closeFCCTicketResponse"
+		type="this:CloseFCCTicketResponse_Type" />
+	<element ibmSchExtn:docRoot="true" name="reopenFCCTicketRequest"
+		type="this:ReopenFCCTicketRequest_Type" />
+	<element ibmSchExtn:docRoot="true" name="reopenFCCTicketResponse"
+		type="this:ReopenFCCTicketResponse_Type" />
+	<element ibmSchExtn:docRoot="true" name="fccTicketManagementFault"
+		type="tm:FaultResponse_Type" />
+	<element ibmSchExtn:docRoot="true" name="CheckTicketStatusRequest"
+		type="this:CheckTicketStatusRequest_Type" />
+	<element ibmSchExtn:docRoot="true" name="CheckTicketStatusResponse"
+		type="this:CheckTicketStatusResponse_Type" />
+	<element ibmSchExtn:docRoot="true" name="Archive_FCC_TicketRequest"
+		type="this:Archive_FCC_TicketRequest_Type" />
+	<element ibmSchExtn:docRoot="true" name="Archive_FCC_TicketResponse"
+		type="this:Archive_FCC_TicketResponse_Type" />
+
+
+</schema>

@@ -1,0 +1,1 @@
+INSERT INTO `custom_fields` (`type`, `name`, `label`, `class`) VALUES ('input', 'universal', 'universal', 'formField')

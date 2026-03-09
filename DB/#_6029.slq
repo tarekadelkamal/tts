@@ -1,0 +1,45 @@
+DELIMITER $$
+
+CREATE TRIGGER trg_after_insert_aims_groups
+AFTER INSERT ON aims_groups
+FOR EACH ROW
+BEGIN
+    INSERT INTO custom_fields_platforms
+    (
+        custom_field_id,
+        group_id,
+        platform_id,
+        `order`,
+        required,
+        readonly,
+        display,
+        active,
+        validation_type_id,
+        defualt_value,
+        enabled,
+        create_at,
+        update_at,
+        create_by,
+        update_by
+    )
+    SELECT
+        custom_field_id,
+        NEW.group_id,          -- replace 49 with new group_id
+        platform_id,
+        `order`,
+        required,
+        readonly,
+        display,
+        active,
+        validation_type_id,
+        defualt_value,
+        enabled,
+        create_at,
+        update_at,
+        create_by,
+        update_by
+    FROM custom_fields_platforms
+    WHERE group_id = 49    and platform_id = 1 and active  = 1  ;       -- template group
+END$$
+
+DELIMITER ;

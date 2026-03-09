@@ -1,0 +1,1 @@
+SELECT item_id, custom_field_25 FROM aims_items where areacode = '92' AND custom_field_3 != 'Closed';

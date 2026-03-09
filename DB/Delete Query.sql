@@ -1,0 +1,1 @@
+  Delete  from aims_items where FROM_UNIXTIME(create_date) < '2019-01-01'

@@ -1,0 +1,1 @@
+ALTER TABLE `aims_items` ADD `custom_field_54` BIGINT UNSIGNED NULL;

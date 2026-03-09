@@ -1,0 +1,1 @@
+ALTER TABLE `aims_items` ADD `custom_field_52` TINYINT( 2 ) NULL AFTER `aims_MVgroup_update_count`;

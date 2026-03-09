@@ -1,0 +1,1 @@
+ UPDATE `aims_items` SET `custom_field_22` = '3299731' WHERE `aims_items`.`item_id` =25311027

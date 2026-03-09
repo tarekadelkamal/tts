@@ -1,0 +1,1 @@
+SELECT item_id 'TTS Ticket ID',CONCAT(areacode,'-',custom_field_25) 'ADSL' ,custom_field_22 'Account No' FROM aims_items WHERE group_security IN ('20','31','49') AND custom_field_3 != 'Closed';

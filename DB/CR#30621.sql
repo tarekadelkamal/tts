@@ -1,0 +1,4 @@
+<SOAP_Domain_Msg xmlns:ns0="http://schemas.xmlsoap.org/soap/envelope/">
+
+<Context operation="GetExchangeDateLineOwnerName" operationType="REQUEST_RESPONSE" portType="IAdminPopWS" portTypeNamespace="http://tempuri.org/" port="BasicHttpBinding_IAdminPopWS" service="AdminPopWS" fileName="AdminPopWS.wsdl"><SOAP_Version>1.1</SOAP_Version><Namespace xmlns:ns0="http://schemas.xmlsoap.org/soap/envelope/"/></Context><Header/><Body xmlns:ns7="http://tempuri.org/"><ns7:GetExchangeDateLineOwnerName xmlns:ns7="http://tempuri.org/"><ns7:AreaCode>2</ns7:AreaCode><ns7:phoneNumber>20817099</ns7:phoneNumber>
+</ns7:GetExchangeDateLineOwnerName></Body></SOAP_Domain_Msg>

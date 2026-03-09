@@ -1,0 +1,32 @@
+INSERT INTO `modules_rules`(`id`, `module_id`, `rule_name`, `rule_slug`, `menu_id`, `action_name`, `template`, `sort`, `type`, `active`, `created_at`, `updated_at`, `created_by`, `updated_by`) 
+VALUES (119, 4, 'Manual Retry FCC Archive', NULL, 5, 'tickets/manual_fcc_retry_archive', 'AIMS Options', 155, 1, 1, NULL, NULL, NULL, NULL);
+ 
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (2002, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (28326, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (14792, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (22088, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (3514, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (767, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (612, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (5599, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (19753, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (3989, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (1332, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (2055, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (1780, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (1551, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (832, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (1085, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (2017, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (279, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (41773, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (32590, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (41769, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (41770, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (41771, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (45360, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (45359, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (45358, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (41772, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (35243, 119, 1);
+INSERT INTO `permissions`(`user_id`, `module_rule_id`, `active`) VALUES (43004, 119, 1);

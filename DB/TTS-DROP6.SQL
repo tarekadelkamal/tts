@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_items` CHANGE  `item_id`  `item_id` INT( 15 ) NOT NULL AUTO_INCREMENT

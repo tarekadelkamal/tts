@@ -1,0 +1,19 @@
+-- Add custom fields to new groups
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '1', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '2', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '3', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '4', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '5', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '6', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '7', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '8', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '433', '9', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '1', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '2', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '3', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '4', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '5', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '6', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '7', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '8', '34', '', 'disabled') ;
+INSERT INTO `custom_fields_platforms` (`custom_field_id`, `group_id`, `platform_id`, `order`, `required`, `readonly`) VALUES ('66', '434', '9', '34', '', 'disabled') ;

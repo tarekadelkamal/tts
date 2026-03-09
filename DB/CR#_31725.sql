@@ -1,0 +1,1 @@
+DELETE from aims_users where user_id = '72251' ;

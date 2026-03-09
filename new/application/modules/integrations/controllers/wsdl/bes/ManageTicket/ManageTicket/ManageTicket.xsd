@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+attributeFormDefault="unqualified" elementFormDefault="qualified" 
+targetNamespace="http://www.te.eg/esb/messages/manageticket" 
+xmlns:common="http://www.te.eg/common" 
+xmlns:ibmSchExtn="http://www.ibm.com/schema/extensions" 
+xmlns:subresordrMsg="http://www.te.eg/esb/messages/manageticket" 
+>
+	<xsd:import namespace="http://www.te.eg/common" schemaLocation="../Common/TE_Interface_Common.xsd"/>
+	<xsd:element ibmSchExtn:docRoot="true" name="ManageTicketRq">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="RequestHeader" type="common:RequestHeader"/>
+				<xsd:element name="RequestBody" type="subresordrMsg:RequestMessageBody"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="RequestMessageBody">
+		<xsd:sequence>
+			  <xsd:element name="TicketInfo" type="common:TicketType" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:element ibmSchExtn:docRoot="true" name="ManageTicketRs">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="ResponseHeader" type="common:ResponseHeader"/>
+				<xsd:element minOccurs="0" name="ResponseBody" type="subresordrMsg:ResponseMessageBody"/>
+			</xsd:sequence>
+		</xsd:complexType> 
+	</xsd:element>
+	<xsd:complexType name="ResponseMessageBody">
+		<xsd:sequence>
+		  <xsd:element name="TicketInfo" type="common:TicketType" minOccurs="0" maxOccurs="unbounded"/>
+	    </xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,1 @@
+UPDATE `report_parameters` SET `active` = 0 WHERE `id` = 1;

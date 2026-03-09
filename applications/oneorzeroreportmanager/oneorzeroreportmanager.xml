@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<application>
+	<name>OneOrZero Report Manager</name>
+	<help_text>
+		The OneOrZero Report Manager allows you to rapidly create custom
+		reports with a visual representation and CSV output file.
+	</help_text>
+	<subcontroller>
+		<base_url>app_oneorzeroreportmanager_main</base_url>
+	</subcontroller>
+	<install_information>
+		<controllers>
+			app_oneorzeroreportmanager_main,app_oneorzeroreportmanager_manage
+		</controllers>
+		<pages></pages>
+	</install_information>
+</application>

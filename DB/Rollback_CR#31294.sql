@@ -1,0 +1,1 @@
+ Drop table display_mobile_logs;

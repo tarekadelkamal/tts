@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_groups` ADD  `sendSM` ENUM(  'yes',  'no' ) NOT NULL DEFAULT  'no'

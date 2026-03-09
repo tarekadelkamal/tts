@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_agent_messages` CHANGE  `massage`  `message` TEXT CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL

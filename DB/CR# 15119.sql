@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_sms_templet` ADD  `problemType` VARCHAR( 255 ) NULL ;

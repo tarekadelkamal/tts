@@ -1,0 +1,1 @@
+INSERT INTO aims_custom_field_menu_values (`custom_field_id`, `menu_value`) VALUES(20, 'BES');

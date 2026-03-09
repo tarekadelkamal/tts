@@ -1,0 +1,1 @@
+ALTER TABLE  `SimbaADSL` ADD  `reseller_name` VARCHAR( 100 ) NOT NULL ;

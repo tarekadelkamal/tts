@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_Pops_Zone` ADD  `FCC` VARCHAR( 1 ) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT  '0' COMMENT  '1 = FCC ,  0 = not FCC' AFTER  `SDM` ;

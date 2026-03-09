@@ -1,0 +1,1 @@
+INSERT INTO `modules_rules` (`module_id`,`rule_name`,`rule_slug`,`menu_id`,`action_name`,`template`,`sort`,`type`,`active`,`created_at`,`updated_at`,`created_by`,`updated_by`) VALUES (3,'List Of Workfllows',' ',5,'workflows/list_all_workflows','AIMS Options',138,1,1,NULL,NULL,NULL,NULL);

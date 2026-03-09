@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><definitions xmlns="http://schemas.xmlsoap.org/wsdl/" 
+targetNamespace="http://www.te.eg/esb/services/manageticket" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" 
+xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:subresordr="http://www.te.eg/esb/services/manageticket" 
+xmlns:subresordrMsg="http://www.te.eg/esb/messages/manageticket" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <documentation>
+    <appinfo source="WMQI_APPINFO">
+      <MRWSDLAppInfo imported="true">
+        <binding hasEncoding="false" imported="true" name="ManageTicketBinding" originalBindingStyle="document"/>
+      </MRWSDLAppInfo>
+    </appinfo>
+  </documentation>
+	<types>
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.te.eg/esb/services/manageticket" xmlns="http://www.w3.org/2001/XMLSchema">
+<xsd:import namespace="http://www.te.eg/esb/messages/manageticket" schemaLocation="ManageTicket.xsd"/>
+</xsd:schema>
+	</types>
+	<message name="ManageTicketRq">
+		<part element="subresordrMsg:ManageTicketRq" name="ManageTicketRq">
+    </part>
+	</message>
+	<message name="ManageTicketRs">
+		<part element="subresordrMsg:ManageTicketRs" name="ManageTicketRs">
+    </part>
+	</message>
+	<portType name="ManageTicketPortType">
+		<operation name="ManageTicket">
+			<input message="subresordr:ManageTicketRq"/>
+			<output message="subresordr:ManageTicketRs"/>
+		</operation>
+	</portType>
+	<binding name="ManageTicketBinding" type="subresordr:ManageTicketPortType">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="ManageTicket">
+			<soap:operation soapAction="ManageTicket" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<service name="ManageTicketService">
+		<port binding="subresordr:ManageTicketBinding" name="ManageTicketServicePort">
+			<soap:address location="http://10.164.78.123:7800/services/ManageTicket"/>
+		</port>
+	</service>
+</definitions>

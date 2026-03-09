@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?><definitions
+ xmlns="http://schemas.xmlsoap.org/wsdl/"
+ xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+ xmlns:xsdLocal1="http://www.siebel.com/xml/TEDCustomerProduct"
+ targetNamespace="http://siebel.com/asi/"
+ xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+ xmlns:tns="http://siebel.com/asi/"
+><types
+><xsd:schema
+ elementFormDefault="qualified"
+ attributeFormDefault="unqualified"
+ xmlns:xsdLocal1="http://www.siebel.com/xml/TEDCustomerProduct"
+ targetNamespace="http://www.siebel.com/xml/TEDCustomerProduct"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+><xsd:annotation
+><xsd:documentation
+>Copyright (C) 2001-2004 Siebel Systems, Inc. All rights reserved. Siebel XSD Generation</xsd:documentation
+></xsd:annotation
+><xsd:element
+ name="ListOfTEDCustomerProduct"
+ type="xsdLocal1:ListOfTEDCustomerProduct"
+></xsd:element
+><xsd:complexType
+ name="ListOfTEDCustomerProductTopElmt"
+><xsd:sequence
+><xsd:element
+ name="ListOfTEDCustomerProduct"
+ maxOccurs="1"
+ minOccurs="1"
+ type="xsdLocal1:ListOfTEDCustomerProduct"
+></xsd:element
+></xsd:sequence
+></xsd:complexType
+><xsd:complexType
+ name="ListOfTEDCustomerProduct"
+><xsd:sequence
+><xsd:element
+ name="CustomerProduct"
+ maxOccurs="unbounded"
+ minOccurs="0"
+ type="xsdLocal1:CustomerProduct"
+></xsd:element
+></xsd:sequence
+></xsd:complexType
+><xsd:complexType
+ name="CustomerProduct"
+><xsd:sequence
+><xsd:element
+ name="CustomerReferenceId"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="BillingAccountRefId"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLAreaCode"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLPhoneNumber"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLUserName"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="AccConHomePhAreaCd"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="AccConHomePhNum"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="BillingContactName"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="BillingContactEmail"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="AccConMobileNwCd"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="AccConMobileNum"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLLineOwnerName"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLDownloadSpeed"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLUploadSpeedRatio"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLLimited"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLExchangeId"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ResellerRefId"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ResellerName"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="CustomerType"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLActivationDate"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="SubscriptionId"
+ maxOccurs="1"
+ minOccurs="0"
+ type="xsd:string"
+></xsd:element
+></xsd:sequence
+></xsd:complexType
+></xsd:schema
+><xsd:schema
+ elementFormDefault="qualified"
+ attributeFormDefault="unqualified"
+ targetNamespace="http://siebel.com/asi/"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+><xsd:import
+ namespace="http://www.siebel.com/xml/TEDCustomerProduct"
+></xsd:import
+><xsd:element
+ name="GetCustomerProduct_Input"
+><xsd:complexType
+><xsd:sequence
+><xsd:element
+ name="ADSLPhoneNumber"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="SubscriptionId"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLUserName"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="ADSLAreaCode"
+ type="xsd:string"
+></xsd:element
+></xsd:sequence
+></xsd:complexType
+></xsd:element
+><xsd:element
+ name="GetCustomerProduct_Output"
+><xsd:complexType
+><xsd:sequence
+><xsd:element
+ name="Error_spcCode"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ name="Error_spcMessage"
+ type="xsd:string"
+></xsd:element
+><xsd:element
+ ref="xsdLocal1:ListOfTEDCustomerProduct"
+></xsd:element
+></xsd:sequence
+></xsd:complexType
+></xsd:element
+></xsd:schema
+></types
+><message
+ name="GetCustomerProduct_Input"
+><part
+ name="GetCustomerProduct_Input"
+ element="tns:GetCustomerProduct_Input"
+></part
+></message
+><message
+ name="GetCustomerProduct_Output"
+><part
+ name="GetCustomerProduct_Output"
+ element="tns:GetCustomerProduct_Output"
+></part
+></message
+><portType
+ name="TEDGetCustomerProduct"
+><operation
+ name="GetCustomerProduct"
+><input
+ message="tns:GetCustomerProduct_Input"
+></input
+><output
+ message="tns:GetCustomerProduct_Output"
+></output
+></operation
+></portType
+><binding
+ name="TEDGetCustomerProduct"
+ type="tns:TEDGetCustomerProduct"
+><soap:binding
+ transport="http://schemas.xmlsoap.org/soap/http"
+ style="document"
+></soap:binding
+><operation
+ name="GetCustomerProduct"
+><soap:operation
+ soapAction="document/http://siebel.com/asi/:GetCustomerProduct"
+></soap:operation
+><input
+><soap:body
+ use="literal"
+></soap:body
+></input
+><output
+><soap:body
+ use="literal"
+></soap:body
+></output
+></operation
+></binding
+><service
+ name="TEDGetCustomerProduct"
+><port
+ binding="tns:TEDGetCustomerProduct"
+ name="TEDGetCustomerProduct"
+><soap:address
+ location="http://192.168.128.36:7777/eai_enu/start.swe?SWEExtSource=WebService&amp;SWEExtCmd=Execute&amp;UserName=OMSUSER&amp;Password=OMSUSER"
+></soap:address
+></port
+></service
+></definitions
+>

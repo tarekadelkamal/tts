@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_Pops_Zone` ADD  `universal` SMALLINT UNSIGNED NOT NULL DEFAULT  '0' AFTER  `FCC` ;

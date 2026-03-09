@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions 
+	name="FE_FCCTicketManagement" 
+	targetNamespace="http://webservices.tedata.net" 
+	xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+	xmlns:this="http://webservices.tedata.net" 
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	
+	<wsdl:documentation>
+		<wsdl:appinfo source="WMQI_APPINFO">
+			<MRWSDLAppInfo imported="true">
+				<binding hasEncoding="false" imported="true" name="FCCTicketManagement_FE_HttpBinding" originalBindingStyle="document"/>
+			</MRWSDLAppInfo>
+		</wsdl:appinfo>
+	</wsdl:documentation>
+	
+	<wsdl:types>
+		<xsd:schema targetNamespace="http://webservices.tedata.net">
+			<xsd:include schemaLocation="FE_FCCTicketManagement.xsd"/>
+			
+    	</xsd:schema>
+	</wsdl:types>
+
+	<wsdl:message name="fccTicketManagementFaultMsg">
+		<wsdl:part element="this:fccTicketManagementFault" name="fccTicketManagementFaultMsg"/>
+	</wsdl:message>
+	<wsdl:message name="createFCCTicketRequestMsg">
+		<wsdl:part element="this:createFCCTicketRequest" name="createFCCTicketRequestMsg"/>
+	</wsdl:message>
+	<wsdl:message name="createFCCTicketResponseMsg">
+		<wsdl:part element="this:createFCCTicketResponse" name="createFCCTicketResponseMsg"/>
+	</wsdl:message>
+	<wsdl:message name="updateFCCTicketNoteRequestMsg">
+		<wsdl:part element="this:updateFCCTicketNoteRequest" name="updateFCCTicketNoteRequestMsg"/>
+	</wsdl:message>
+	<wsdl:message name="updateFCCTicketNoteResponseMsg">
+		<wsdl:part element="this:updateFCCTicketNoteResponse" name="updateFCCTicketNoteResponseMsg"/>
+	</wsdl:message>
+	<wsdl:message name="updateFCCTicketRequestMsg">
+		<wsdl:part element="this:updateFCCTicketRequest" name="updateFCCTicketRequestMsg"/>
+	</wsdl:message>
+	<wsdl:message name="updateFCCTicketResponseMsg">
+		<wsdl:part element="this:updateFCCTicketResponse" name="updateFCCTicketResponseMsg"/>
+	</wsdl:message>
+	<wsdl:message name="closeFCCTicketRequestMsg">
+		<wsdl:part element="this:closeFCCTicketRequest" name="closeFCCTicketRequestMsg"/>
+	</wsdl:message>
+	<wsdl:message name="closeFCCTicketResponseMsg">
+		<wsdl:part element="this:closeFCCTicketResponse" name="closeFCCTicketResponseMsg"/>
+	</wsdl:message>
+	<wsdl:message name="reopenFCCTicketRequestMsg">
+		<wsdl:part element="this:reopenFCCTicketRequest" name="reopenFCCTicketRequestMsg"/>
+	</wsdl:message>
+	<wsdl:message name="reopenFCCTicketResponseMsg">
+		<wsdl:part element="this:reopenFCCTicketResponse" name="reopenFCCTicketResponseMsg"/>
+	</wsdl:message>
+	<wsdl:message name="CheckTicketStatusRequestMsg">
+		<wsdl:part element="this:CheckTicketStatusRequest" name="reopenFCCTicketResponseMsg"/>
+	</wsdl:message>
+	<wsdl:message name="CheckTicketStatusResponseMsg">
+		<wsdl:part element="this:CheckTicketStatusResponse" name="reopenFCCTicketResponseMsg"/>
+	</wsdl:message>
+    <wsdl:message name="Archive_FCC_TicketRequestMsg">
+		<wsdl:part element="this:Archive_FCC_TicketRequest" name="Archive_FCC_TicketRequestMsg"/>
+	</wsdl:message>
+	<wsdl:message name="Archive_FCC_TicketResponseMsg">
+		<wsdl:part element="this:Archive_FCC_TicketResponse" name="Archive_FCC_TicketResponseMsg"/>
+	</wsdl:message>
+	
+	
+	
+	
+	
+	<wsdl:portType name="FE_FCCTicketManagementHttpPort">
+		<wsdl:operation name="createFCCTicket">
+			<wsdl:input message="this:createFCCTicketRequestMsg" name="createFCCTicketRequestMsg"/>
+			<wsdl:output message="this:createFCCTicketResponseMsg" name="createFCCTicketResponseMsg"/>
+			<wsdl:fault message="this:fccTicketManagementFaultMsg" name="fccTicketManagementFaultMsg"/>
+		</wsdl:operation>
+		<wsdl:operation name="updateFCCTicketNote">
+			<wsdl:input message="this:updateFCCTicketNoteRequestMsg" name="updateFCCTicketNoteRequestMsg"/>
+			<wsdl:output message="this:updateFCCTicketNoteResponseMsg" name="updateFCCTicketNoteResponseMsg"/>
+			<wsdl:fault message="this:fccTicketManagementFaultMsg" name="fccTicketManagementFaultMsg"/>
+		</wsdl:operation>
+		<wsdl:operation name="updateFCCTicket">
+			<wsdl:input message="this:updateFCCTicketRequestMsg" name="updateFCCTicketRequestMsg"/>
+			<wsdl:output message="this:updateFCCTicketResponseMsg" name="updateFCCTicketResponseMsg"/>
+			<wsdl:fault message="this:fccTicketManagementFaultMsg" name="fccTicketManagementFaultMsg"/>
+		</wsdl:operation>
+		<wsdl:operation name="closeFCCTicket">
+			<wsdl:input message="this:closeFCCTicketRequestMsg" name="closeFCCTicketRequestMsg"/>
+			<wsdl:output message="this:closeFCCTicketResponseMsg" name="closeFCCTicketResponseMsg"/>
+			<wsdl:fault message="this:fccTicketManagementFaultMsg" name="fccTicketManagementFaultMsg"/>
+		</wsdl:operation>
+		<wsdl:operation name="reopenFCCTicket">
+			<wsdl:input message="this:reopenFCCTicketRequestMsg" name="reopenFCCTicketRequestMsg"/>
+			<wsdl:output message="this:reopenFCCTicketResponseMsg" name="reopenFCCTicketResponseMsg"/>
+			<wsdl:fault message="this:fccTicketManagementFaultMsg" name="fccTicketManagementFaultMsg"/>
+		</wsdl:operation>
+		<wsdl:operation name="checkTicketStatus">
+
+			<wsdl:input message="this:CheckTicketStatusRequestMsg" name="CheckTicketStatusRequestMsg"/>
+			<wsdl:output message="this:CheckTicketStatusResponseMsg" name="CheckTicketStatusResponseMsg"/>
+			<wsdl:fault message="this:fccTicketManagementFaultMsg" name="fccTicketManagementFaultMsg"/>
+		</wsdl:operation>
+	
+		
+				<wsdl:operation name="Archive_FCC_Ticket">
+			<wsdl:input message="this:Archive_FCC_TicketRequestMsg" name="Archive_FCC_TicketRequestMsg"/>
+			<wsdl:output message="this:Archive_FCC_TicketResponseMsg" name="Archive_FCC_TicketResponseMsg"/>
+			<wsdl:fault message="this:fccTicketManagementFaultMsg" name="fccTicketManagementFaultMsg"/>
+		</wsdl:operation>
+	</wsdl:portType>
+
+	<wsdl:binding name="FCCTicketManagement_FE_HttpBinding" type="this:FE_FCCTicketManagementHttpPort">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsaw:UsingAddressing wsdl:required="false" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl"/>
+		<wsdl:operation name="createFCCTicket">
+			<soap:operation soapAction="http://FCCTicketManagement/createFCCTicket"/>
+			<wsdl:input name="createFCCTicketRequestMsg">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="createFCCTicketResponseMsg">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="fccTicketManagementFaultMsg">
+				<soap:fault name="fccTicketManagementFaultMsg" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateFCCTicketNote">
+			<soap:operation soapAction="http://FCCTicketManagement/updateFCCTicketNote"/>
+			<wsdl:input name="updateFCCTicketNoteRequestMsg">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="updateFCCTicketNoteResponseMsg">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="fccTicketManagementFaultMsg">
+				<soap:fault name="fccTicketManagementFaultMsg" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateFCCTicket">
+			<soap:operation soapAction="http://FCCTicketManagement/updateFCCTicket"/>
+			<wsdl:input name="updateFCCTicketRequestMsg">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="updateFCCTicketResponseMsg">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="fccTicketManagementFaultMsg">
+				<soap:fault name="fccTicketManagementFaultMsg" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="closeFCCTicket">
+			<soap:operation soapAction="http://FCCTicketManagement/closeFCCTicket"/>
+			<wsdl:input name="closeFCCTicketRequestMsg">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="closeFCCTicketResponseMsg">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="fccTicketManagementFaultMsg">
+				<soap:fault name="fccTicketManagementFaultMsg" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="reopenFCCTicket">
+			<soap:operation soapAction="http://FCCTicketManagement/reopenFCCTicket"/>
+			<wsdl:input name="reopenFCCTicketRequestMsg">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="reopenFCCTicketResponseMsg">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="fccTicketManagementFaultMsg">
+				<soap:fault name="fccTicketManagementFaultMsg" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="checkTicketStatus">
+			<soap:operation soapAction="http://FCCTicketManagement/checkTicketStatus"/>
+			<wsdl:input name="CheckTicketStatusRequestMsg">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="CheckTicketStatusResponseMsg">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="fccTicketManagementFaultMsg">
+				<soap:fault name="fccTicketManagementFaultMsg" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="Archive_FCC_Ticket">
+			<soap:operation soapAction="http://FCCTicketManagement/Archive_FCC_Ticket"/>
+			<wsdl:input name="Archive_FCC_TicketRequestMsg">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="Archive_FCC_TicketResponseMsg">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="fccTicketManagementFaultMsg">
+				<soap:fault name="fccTicketManagementFaultMsg" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		 
+		
+	</wsdl:binding>
+
+	<wsdl:service name="FE_FCCTicketManagement">
+		<wsdl:port binding="this:FCCTicketManagement_FE_HttpBinding" name="FE_FCCTicketManagementHttpPort">
+			<soap:address location="https://fcc-ticketmanagement-https-dev-cp4i-tedata.apps.tembtst11.cairo.telecomegypt.corp/ESB/WSAdapter"/>
+                        
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

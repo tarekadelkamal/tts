@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--replace UpdateDetractorFlag with the service name you want -->
+<!--replace updateDetractorFlag with the Operation name you want -->
+<wsdl:definitions name="UpdateDetractorFlag" targetNamespace="http://webservices.tedata.net/UpdateDetractorFlag"
+ xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://webservices.tedata.net/UpdateDetractorFlag"
+ xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<wsdl:documentation>
+		<wsdl:appinfo source="WMQI_APPINFO">
+			<MRWSDLAppInfo imported="true">
+				<generatedXSD location="FE_UpdateDetractorFlag.xsd"/>
+				<binding hasEncoding="false" imported="true" name="UpdateDetractorFlag_FE_HttpBinding" originalBindingStyle="document"/>
+			</MRWSDLAppInfo>
+		</wsdl:appinfo>
+	</wsdl:documentation>
+	<wsdl:types>
+		<xsd:schema targetNamespace="http://webservices.tedata.net/UpdateDetractorFlag">
+			<xsd:include schemaLocation="FE_UpdateDetractorFlag.xsd"/>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="updateDetractorFlagRequestMsg">
+		<wsdl:part element="tns:updateDetractorFlagRequest" name="updateDetractorFlagRequest"/>
+	</wsdl:message>
+	<wsdl:message name="updateDetractorFlagResponseMsg">
+		<wsdl:part element="tns:updateDetractorFlagResponse" name="updateDetractorFlagResponse"/>
+	</wsdl:message>
+	<wsdl:message name="updateDetractorFlagFaultMsg">
+		<wsdl:part element="tns:updateDetractorFlagFault" name="updateDetractorFlagFault"/>
+	</wsdl:message>
+	<wsdl:message name="ESBGeneralExceptionMessage">
+		<wsdl:part element="tns:ESBGeneralException" name="ESBGeneralExceptionFault"/>
+	</wsdl:message>
+	<wsdl:portType name="FE_UpdateDetractorFlagPortType">
+		<wsdl:operation name="updateDetractorFlag">
+			
+			<wsdl:input message="tns:updateDetractorFlagRequestMsg" name="updateDetractorFlagRequest"/>
+			<wsdl:output message="tns:updateDetractorFlagResponseMsg" name="updateDetractorFlagResponse"/>
+			<wsdl:fault message="tns:updateDetractorFlagFaultMsg" name="updateDetractorFlagFault"/>
+			<wsdl:fault message="tns:ESBGeneralExceptionMessage" name="ESBGeneralExceptionFault"/>
+
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="UpdateDetractorFlag_FE_HttpBinding" type="tns:FE_UpdateDetractorFlagPortType">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="updateDetractorFlag">
+			<soap:operation soapAction="http://UpdateDetractorFlag/updateDetractorFlag"/>
+			<wsdl:input name="updateDetractorFlagRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="updateDetractorFlagResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="updateDetractorFlagFault">
+				<soap:fault name="updateDetractorFlagFault" use="literal"/>
+			</wsdl:fault>
+			<wsdl:fault name="ESBGeneralExceptionFault">
+				<soap:fault name="ESBGeneralExceptionFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="FE_UpdateDetractorFlag">
+		<wsdl:port binding="tns:UpdateDetractorFlag_FE_HttpBinding" name="FE_UpdateDetractorFlagHttpPort">
+			<soap:address location="https://cp4i-is-3-https-test-cp4i-tedata.apps.tembtst11.cairo.telecomegypt.corp/ESB/WSAdapter"/>
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,2162 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema targetNamespace="http://www.te.eg/common" elementFormDefault="unqualified" attributeFormDefault="unqualified" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:common="http://www.te.eg/common">
+	<xs:complexType name="RequestHeader">
+		<xs:annotation>
+			<xs:documentation>for user information use(add,modify,delete)</xs:documentation>
+		</xs:annotation>
+		<xs:all>
+			<xs:element name="FunctionId">
+				<xs:annotation>
+					<xs:documentation>(*Function Id element will determine the function
+    				itself. ESB provide special value according special
+    				interface)*)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:int">
+						<xs:totalDigits value="8"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Version" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Version ID,current version is 1</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="24"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="TransactionId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Transaction ID,used to compound session, default
+    				null )</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="20"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="SubTransactionId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Sequence ID,used to compound session,default 1)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="20"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RequestId">
+				<xs:annotation>
+					<xs:documentation>(*Serial number of a request, which must be unique.)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="20"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RequestorId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*OM – Oman mobile)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RequestorUserId"  minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*User ID of the caller)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RequestorLanguage" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*E/A for English or Arabic)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RequestorSecurityInfo" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="128"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Timestamp" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Request call time yyyy-MM-dd HH:mm:ss.SSS)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:dateTime"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Security" type="common:SecurityType" minOccurs="0"/>
+			<xs:element name="ReferenceId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Caller" type="common:CallerDetailsType" minOccurs="0"/>
+			<xs:element name="BusinessEntityId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="BusinessRegionId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="SourceIP" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ServiceProvider" type="common:ServiceProviderType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="ResponseHeader">
+		<xs:sequence>
+			<xs:element name="FunctionId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Function Id element will determine the function itself. ESB provide special value according special interface)*)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:int">
+						<xs:totalDigits value="8"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Version" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Version ID,current version is 1</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="24"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="TransactionId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Transaction ID,used to compound session, default null )</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="20"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="SubTransactionId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Sequence ID,used to compound session,default 1)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="20"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RequestId">
+				<xs:annotation>
+					<xs:documentation>(*Serial number of a request, which must be unique.)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="20"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ReferenceId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ReturnCode">
+				<xs:annotation>
+					<xs:documentation>Indicates a code of success/failure, failure reasons.                              405000000: success                Other values: failure reasons</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="6"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ReturnDesc">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="256"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ReturnCodeType" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="256"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ResponseTimestamp" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*Request call time yyyy-MM-dd HH:mm:ss.SSS)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:dateTime"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="Gender">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1"/>
+			<xs:enumeration value="1" id="Male"/>
+			<xs:enumeration value="2" id="Female"/>
+			<xs:enumeration value="3" id="NA-Organization"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+
+	<xs:complexType name="CharacteristicValueType">
+		<xs:annotation>
+			<xs:documentation>Key-Value parameters</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Name" type="xs:string" minOccurs="0"/>
+			<xs:element name="Type" type="xs:string" minOccurs="0"/>
+			<xs:element name="Value" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValue" type="common:CharacteristicValueType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CharacteristicValueListType">
+		<xs:sequence>
+			<xs:element name="CharacteristicValue" type="common:CharacteristicValueType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SecurityType">
+		<xs:sequence>
+			<xs:element name="UsernameToken" type="common:UsernameToken"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="UsernameToken">
+		<xs:sequence>
+			<xs:element name="Username" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Password" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="200"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CallerDetailsType">
+		<xs:sequence>
+			<xs:element name="CallerType" type="xs:integer" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Indicates the type of a caller. Currently, the fixed value of this parameter is 2.
+					2: API caller
+					3: Other (It is reserved.)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CallerId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*The id of the caller)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="CallerChannelType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*The id of the caller)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="CallerPassword" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="CallerCheckSum" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="EncryptionKeyOwner" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="250"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="CallerResultURL" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="250"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="CallerSessionId" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="100"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="AccessDevice" type="common:DeviceType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ServiceProviderType">
+		<xs:all>
+			<xs:element name="ServiceProviderCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="ServiceProviderId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ServiceProviderShortCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="ServiceProviderOperatorUserName" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="DeviceType">
+		<xs:all>
+			<xs:element name="TypeOfDevice" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="250"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DeviceName" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="250"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DeviceCode" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="250"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DeviceVersion" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="250"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="IsRented" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>(*XML Signature – Currently Not Used)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="250"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+
+
+	<xs:complexType name="SubscriberType">
+		<xs:all>
+			<xs:element name="SubscriberCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="SubscriberNo" type="common:SubscriberNo" minOccurs="0"/>
+			<xs:element name="Name" type="common:NameType" minOccurs="0"/>
+			<xs:element name="PaidMode" type="xs:string" minOccurs="0"/>
+			<xs:element name="CommunicationLanguage" type="xs:string" minOccurs="0"/>
+			<xs:element name="Password" type="xs:string" minOccurs="0"/>
+			<xs:element name="IMSI" type="common:IMSI" minOccurs="0"/>
+			<xs:element name="ICCID" type="common:ICCID" minOccurs="0"/>
+			<xs:element name="SubscriberLifeCycle" type="common:SubscriberLifeCycle" minOccurs="0"/>
+			<xs:element name="Customer" type="common:Customer" minOccurs="0"/>
+			<xs:element name="Accounts" type="common:AccountList" minOccurs="0"/>
+			<xs:element name="Comments" type="xs:string" minOccurs="0"/>
+			<xs:element name="LineExpirationDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="FreeUnitUsages" type="common:FreeUnitUsageList" minOccurs="0"/>
+			<xs:element name="ProductOfferList" type="common:ProductOfferList" minOccurs="0"/>
+			<xs:element name="EffectModeInfo" type="common:EffectModeType" minOccurs="0"/>
+			<xs:element name="ConsumptionLimitList" type="common:ConsumptionLimitListType" minOccurs="0"/>
+			<xs:element name="FeeInfoList" type="common:FeeInfoListType" minOccurs="0"/>
+			<xs:element name="IsIndividual" type="xs:string" minOccurs="0"/>
+			<xs:element name="IsMigrated" type="xs:string" minOccurs="0"/>
+			<xs:element name="IsGroupOwner" type="xs:string" minOccurs="0"/>
+			<xs:element name="SubscriberSubSegment" type="xs:string" minOccurs="0"/>
+			<xs:element name="ADSLLineInfo" type="common:ADSLLineInfoType" minOccurs="0"/>
+			<xs:element name="PromiseToPay" type="common:PromiseToPayType" minOccurs="0"/>
+			<xs:element name="IsFMC" type="xs:string" minOccurs="0"/>
+			<xs:element name="MainOffers" type="common:MainOffersType" minOccurs="0"/>
+			<xs:element name="LineType" type="xs:string" minOccurs="0"/>
+			<xs:element name="SubscriberType" type="xs:string" minOccurs="0"/>
+			<xs:element name="LoansDetails" type="common:LoansDetailsType" minOccurs="0"/>
+			<xs:element name="CorporateInfo" type="common:CorporateInfoType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="MainOffersType">
+		<xs:sequence>
+			<xs:element name="PrimaryOffer" type="common:ProductOffer" minOccurs="0"/>
+			<xs:element name="MainPlanOffer" type="common:ProductOffer" minOccurs="0"/>
+			<xs:element name="AddOnOfferList" type="common:ProductOfferList" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="SubscriberListType">
+		<xs:sequence>
+			<xs:element name="Subscriber" type="common:SubscriberType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="ADSLLineInfoType">
+		<xs:all>
+			<xs:element name="AreaCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="Speed" type="xs:string" minOccurs="0"/>
+			<xs:element name="DowngradeSpeed" type="xs:string" minOccurs="0"/>
+			<xs:element name="AllowedQuotaValue" type="xs:string" minOccurs="0"/>
+			<xs:element name="EmailUserName" type="xs:string" minOccurs="0"/>
+			<xs:element name="UserName" type="xs:string" minOccurs="0"/>
+			<xs:element name="ADSLActivationDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccessDevice" type="common:AccessDeviceType" minOccurs="0"/>
+			<xs:element name="Address" type="common:AddressType" minOccurs="0"/>
+			<xs:element name="ExchangeId " type="xs:string" minOccurs="0"/>
+			<xs:element name="DSLAM" type="xs:string" minOccurs="0"/>
+			<xs:element name="Frame" type="xs:string" minOccurs="0"/>
+			<xs:element name="Card" type="xs:string" minOccurs="0"/>
+			<xs:element name="Port" type="xs:string" minOccurs="0"/>
+			<xs:element name="LastMile" type="xs:string" minOccurs="0"/>
+			<xs:element name="DSLAMTypeName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccessType" type="xs:string" minOccurs="0"/>
+			<xs:element name="ZoneName" type="xs:string" minOccurs="0"/>
+			<xs:element name="DomainName" type="xs:string" minOccurs="0"/>
+			<xs:element name="TechnologyType" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+
+	<xs:complexType name="AccessDeviceType">
+		<xs:all>
+			<xs:element name="TypeOfDevice" type="xs:string"  minOccurs="0"/>
+			<xs:element name="DeviceName"  type="xs:string"  minOccurs="0"/>
+			<xs:element name="DeviceCode" type="xs:string"  minOccurs="0"/>
+			<xs:element name="DeviceVersion" type="xs:string"  minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+	<xs:complexType name="PromiseToPayType">
+		<xs:all>
+			<xs:element name="PayArrangementNotification" type="xs:string" minOccurs="0"/>
+			<xs:element name="PaymentDelayDays" type="xs:string" minOccurs="0"/>
+			<xs:element name="IsAllowed" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="FeeInfo">
+		<xs:all>
+			<xs:element name="DeductSerialNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="DeductInfoList" type="common:DeductInfoListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="FeeInfoListType">
+		<xs:sequence>
+			<xs:element name="FeeInfo" type="common:FeeInfo" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="AdjustmentInfoListType">
+		<xs:sequence>
+			<xs:element name="AdjustmentInfo" type="common:AdjustmentInfo" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="AdjustmentInfo">
+		<xs:all>
+			<xs:element name="AdjustmentId" type="xs:string" minOccurs="0"/>
+			<xs:element name="BalanceType" type="xs:string" minOccurs="0"/>
+			<xs:element name="BalanceID" type="xs:integer" minOccurs="0"/>
+			<xs:element name="BalanceTypeName" type="xs:string" minOccurs="0"/>
+			<xs:element name="OldBalanceAmt" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="NewBalanceAmt" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:integer" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+
+	<xs:complexType name="PagingType">
+		<xs:sequence>
+			<xs:element name="TotalRowsNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="BeginRowNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="FetchRowNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FiltrationCriteriaType">
+		<xs:sequence>
+			<xs:element name="Paging" type="common:PagingType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="LookupType">
+		<xs:sequence>
+			<xs:element name="Customer" type="common:Customer" minOccurs="0"/>
+			<xs:element name="Subscriber" type="common:SubscriberType" minOccurs="0"/>
+			<xs:element name="BillCycleInfo" type="common:BillCycleInfo" minOccurs="0"/>
+			<xs:element name="FiltrationCriteria" type="common:FiltrationCriteriaType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="SearchPageInfo">
+		<xs:sequence>
+			<xs:element name="TotalNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="BeginNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="FetchRowNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="WorkOrderType">
+		<xs:all>
+			<xs:element name="BESWorkOrderNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="OrderResultInfoList" type="common:OrderResultInfoListType" minOccurs="0"/>
+			<xs:element name="PaymentOrderStatusInfoList" type="common:PaymentOrderStatusInfoListType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+
+
+
+	<xs:complexType name="OrderResultInfoType">
+		<xs:all>
+			<xs:element name="OrderCategory" type="xs:string" minOccurs="0"/>
+			<xs:element name="OMSOrderID" type="xs:string" minOccurs="0"/>
+			<xs:element name="OrderStatus" type="xs:string" minOccurs="0"/>
+			<xs:element name="ResultErrorCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="ResultErrorDesc" type="xs:string" minOccurs="0"/>
+			<xs:element name="BillStartDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="RetentionFlag" type="xs:string" minOccurs="0"/>
+			<xs:element name="CancellationWoId" type="xs:string" minOccurs="0"/>
+			<xs:element name="FulfillmentStatus" type="xs:string" minOccurs="0"/>
+			<xs:element name="EnterpriseOfferList" type="common:ProductOfferList" minOccurs="0"/>
+			<xs:element name="CPEDeviceInfoList" type="common:DeviceInfoListType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+	<xs:complexType name="PaymentOrderStatusInfoType">
+		<xs:all>
+			<xs:element name="OrderCategory" type="xs:string" minOccurs="0"/>
+			<xs:element name="DeviceInfo" type="common:DeviceType" minOccurs="0"/>
+			<xs:element name="CpeOnRent" type="xs:string" minOccurs="0"/>
+			<xs:element name="DeliveryMethod" type="xs:string" minOccurs="0"/>
+			<xs:element name="PaymentStatus" type="xs:string" minOccurs="0"/>
+			<xs:element name="PayErrorCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="PayErrorDesc" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="OrderResultInfoListType">
+		<xs:sequence>
+			<xs:element name="OrderResultInfo" type="common:OrderResultInfoType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="PaymentOrderStatusInfoListType">
+		<xs:sequence>
+			<xs:element name="PaymentOrderStatusInfo" type="common:PaymentOrderStatusInfoType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="SystemUser">
+		<xs:all>
+			<xs:element name="CreatorName" type="xs:string" minOccurs="0"/>
+			<xs:element name="CurrentHandler" type="xs:string" minOccurs="0"/>
+			<xs:element name="TicketManager" type="xs:string" minOccurs="0"/>
+			<!--
+            MobileNumber
+           SecondMobileNumber
+		-->
+			<xs:element name="ContactInfoList" type="common:ContactInfoListType" minOccurs="0"/>
+			<xs:element name="SupporterGroup" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+	<xs:complexType name="CDRType">
+		<xs:sequence>
+			<xs:element name="cdrSeq" type="xs:string"/>
+			<xs:element name="serviceCategory" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>业务分类，如 呼叫，短信，彩信</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="seriveType" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>业务类型，如国内固话呼叫、国内移动呼叫、国际移动呼叫</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="serviceTypeName" type="xs:string"/>
+			<xs:element name="subKey" type="xs:string"/>
+			<xs:element name="primaryIdentity" type="xs:string"/>
+			<xs:element name="accountKey" type="xs:string"/>
+			<xs:element name="otherNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="originalCalledParty" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>原被叫方,CF流程</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="flowType" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>例如：MO, MT, MF
+对于Voice, SMS, MMS等存在主被叫的业务有效</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="chargingPartyNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="roamFlag" type="xs:string" minOccurs="0"/>
+			<xs:element name="callingCellID" type="xs:string" minOccurs="0"/>
+			<xs:element name="calledCellID" type="xs:string" minOccurs="0"/>
+			<xs:element name="areaInfo" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="CallingHomeCountryCode" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CallingHomeAreaNumber" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CallingHomeOperatorNumber" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CallingRoamCountryCode" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CallingRoamAreaNumber" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CallingRoamOperatorNumber" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CalledHomeCountryCode" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CalledHomeAreaNumber" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CalledHomeOperatorNumber" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CalledRoamCountryCode" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CalledRoamAreaNumber" type="xs:integer" minOccurs="0"/>
+						<xs:element name="CalledRoamOperatorNumber" type="xs:integer" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="refundIndicator" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>标识扣费还是回补</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="specialNumberIndicator" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>短消息特殊号码类型，主要标识出免费号码，A2P/P2A等类型</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="uRL" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>对于数据业务类有效</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="serviceID" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>业务编号</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="spCpID" type="xs:string" minOccurs="0"/>
+			<xs:element name="categoryID" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>服务分类</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="contentID" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>内容ID</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="startTime" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CDR 开始时间，用户归属地时间</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="endTime" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CDR 结束时间，用户归属地时间</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="billCycleID" type="xs:string"/>
+			<xs:element name="volumeInfo" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="actualVolume" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>实际用量值</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="ratingVolume" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>批价用量值</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="freeVolume" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>免费用量值</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="measureUnit" type="xs:integer">
+							<xs:annotation>
+								<xs:documentation>用量的单位编码</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="freeUnitList" minOccurs="0" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>免费用量使用的免费资源列表</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="freeUnitType" type="xs:string">
+										<xs:annotation>
+											<xs:documentation>免费资源的类型编码</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="amount" type="xs:long">
+										<xs:annotation>
+											<xs:documentation>免费用量值</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="freeVolumeList" minOccurs="0" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="freeVolume" type="xs:long"/>
+									<xs:element name="offering" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="offeringId" nillable="true">
+													<xs:simpleType>
+														<xs:restriction base="xs:decimal">
+															<xs:totalDigits value="9"/>
+															<xs:fractionDigits value="0"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="purchaseSeq" type="xs:string" minOccurs="0"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="totalChargeInfo" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="actualChargeAmt" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>应用了免费资源后的实际批价总费用（含税）</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="actualTax" minOccurs="0" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="taxCode" type="xs:string"/>
+									<xs:element name="taxAmt" type="xs:long"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="freeChargeAmt" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>应用的免费资源部分抵了多少总费用（含税）</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="freeTax" minOccurs="0" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="taxCode" type="xs:string"/>
+									<xs:element name="taxAmt" type="xs:long"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="currencyID" type="xs:integer"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="chargeDetail" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="chargeCode" type="xs:string"/>
+						<xs:element name="chargeCodeName" type="xs:string"/>
+						<xs:element name="chargeAmount" type="xs:long"/>
+						<xs:element name="payAcctKey" type="xs:string"/>
+						<xs:element name="payObjClass" type="xs:string"/>
+						<xs:element name="payObjType" type="xs:string"/>
+						<xs:element name="payObjID" type="xs:long"/>
+						<xs:element name="offeringId" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>具体的批价Offering ID, 0 表示全局资费</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:decimal">
+									<xs:totalDigits value="9"/>
+									<xs:fractionDigits value="0"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="planID" type="xs:long" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>全局的计划标识</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="currencyID" type="xs:integer"/>
+						<xs:element name="tax" minOccurs="0" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="taxCode" type="xs:string"/>
+									<xs:element name="taxAmt" type="xs:long"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="additionalProperty" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>It is reserved for future extension</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="code" type="xs:string"/>
+						<xs:element name="value" type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="CDRListType">
+		<xs:sequence>
+			<xs:element name="CDRType" type="common:CDRType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+
+
+
+
+
+	<xs:complexType name="DeductInfo">
+		<xs:all>
+			<xs:element name="ChargeCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="ChargeAmount" type="xs:string" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="DeductInfoListType">
+		<xs:sequence>
+			<xs:element name="DeductInfo" type="common:DeductInfo" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="TicketListType">
+		<xs:sequence>
+			<xs:element name="Ticket" type="common:TicketType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="TicketType">
+		<xs:all>
+			<xs:element name="TicketID" type="xs:string" minOccurs="0"/>
+			<xs:element name="SRCreatorID" type="xs:string" minOccurs="0"/>
+			<xs:element name="SRCreatorName" type="xs:string" minOccurs="0"/>
+			<xs:element name="Problem" type="xs:string" minOccurs="0"/>
+			<xs:element name="CPE" type="xs:string" minOccurs="0"/>
+			<xs:element name="TicketSource" type="xs:string" minOccurs="0"/>
+			<xs:element name="Group" type="xs:string" minOccurs="0"/>
+			<xs:element name="SRType" type="xs:string" minOccurs="0"/>
+			<xs:element name="SRProblemType" type="xs:string" minOccurs="0"/>
+			<xs:element name="SRProblemTypeID" type="xs:string" minOccurs="0"/>
+			<xs:element name="SRProblemSubType" type="xs:string" minOccurs="0"/>
+			<xs:element name="SRCategory" type="xs:string" minOccurs="0"/>
+			<xs:element name="Platform" type="xs:string" minOccurs="0"/>
+			<xs:element name="CreatorGroup" type="xs:string" minOccurs="0"/>
+			<xs:element name="TicketNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="TicketStatus" type="xs:string" minOccurs="0"/>
+			<xs:element name="TicketStatusReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="TicketCreationDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="TicketClosingTime" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="TicketEscalationDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="SLA" type="xs:string" minOccurs="0"/>
+			<xs:element name="SubscriberInfo" type="common:SubscriberType" minOccurs="0"/>
+			<xs:element name="PopId" type="xs:string" minOccurs="0"/>
+			<xs:element name="DSLAM" type="xs:string" minOccurs="0"/>
+			<xs:element name="Frame" type="xs:string" minOccurs="0"/>
+			<xs:element name="Card" type="xs:string" minOccurs="0"/>
+			<xs:element name="Port" type="xs:string" minOccurs="0"/>
+			<xs:element name="ShortDescription" type="xs:string" minOccurs="0"/>
+			<xs:element name="ItemTitle" type="xs:string" minOccurs="0"/>
+			<xs:element name="IsPremium" type="xs:string" minOccurs="0"/>
+			<xs:element name="NTRAComplaintNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="LastMile" type="xs:string" minOccurs="0"/>
+			<xs:element name="CustomerType" type="xs:string" minOccurs="0"/>
+			<xs:element name="ContactName" type="xs:string" minOccurs="0"/>
+			<xs:element name="ContactPhoneNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="ResellerName" type="xs:string" minOccurs="0"/>
+			<xs:element name="DSLAMTypeName" type="xs:string" minOccurs="0"/>
+			<xs:element name="Priority" type="xs:string" minOccurs="0"/>
+			<xs:element name="onCall" type="xs:string" minOccurs="0"/>
+			<xs:element name="IsBusiness" type="xs:string" minOccurs="0"/>
+			<xs:element name="SystemUser" type="common:SystemUser" minOccurs="0"/>
+			<xs:element name="LogList" type="common:LogListType" minOccurs="0"/>
+			<xs:element name="InteractionProblemType" type="xs:string" minOccurs="0"/>
+			<xs:element name="Redlist" type="xs:string" minOccurs="0"/>
+			<xs:element name="TicketFollowUpTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="OMID" type="xs:string" minOccurs="0"/>
+			<xs:element name="OrderTypeCategory" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+
+	<xs:complexType name="LogType">
+		<xs:all>
+			<xs:element name="LogValue" type="xs:string" minOccurs="0"/>
+			<xs:element name="SystemUser" type="common:SystemUser" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="LogListType">
+		<xs:sequence>
+			<xs:element name="Log" type="common:LogType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="LoanInfoType">
+		<xs:all>
+			<xs:element name="LoanID" type="xs:string" minOccurs="0"/>
+			
+			<xs:element name="LoanAmount" type="xs:string" minOccurs="0"/>
+			<xs:element name="LoanBalanceAmount" type="xs:string" minOccurs="0"/>
+			<xs:element name="RepayAmount" type="xs:string" minOccurs="0"/>
+			<xs:element name="ETUGracePeriod" type="xs:string" minOccurs="0"/>
+			<xs:element name="GracePeriod" type="xs:string" minOccurs="0"/>
+			<xs:element name="LoanGrade" type="xs:string" minOccurs="0"/>
+			<xs:element name="LoanInterestAmt" type="xs:string" minOccurs="0"/>
+			
+			<xs:element name="LoanDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="LoanPoundage" type="xs:string" minOccurs="0"/>
+			<xs:element name="LoanStatus" type="xs:string" minOccurs="0"/>
+			<xs:element name="PaidAmount" type="xs:string" minOccurs="0"/>
+			<xs:element name="RemainingAmount" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="LoanInfoListType">
+		<xs:sequence>
+			<xs:element name="LoanInfo" type="common:LoanInfoType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+
+	<xs:complexType name="LoansDetailsType">
+		<xs:all>
+			<xs:element name="MaxLoanInfo" type="common:LoanInfoType" minOccurs="0"/>
+			<xs:element name="PartialLoanInfo" type="common:LoanInfoType" minOccurs="0"/>
+			<xs:element name="UnpaidLoanAmountSum" type="xs:string" minOccurs="0"/>
+			<xs:element name="AvailableLoanAmount" type="xs:string" minOccurs="0"/>
+			<xs:element name="UnpaidRepayAmountSum" type="xs:string" minOccurs="0"/>
+			<xs:element name="RemainingLoanBalance" type="xs:string" minOccurs="0"/>
+			<xs:element name="LoanInfoList" type="common:LoanInfoListType" minOccurs="0"/>
+			<xs:element name="LoanBalanceList" type="common:LoanBalanceListType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	
+	<xs:complexType name="LoanBalanceListType">
+		<xs:sequence>
+			<xs:element name="LoanBalance" type="common:BalanceDetailsType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+
+	<xs:complexType name="Customer">
+		<xs:all>
+			<xs:element name="CustomerCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="CustomerType" type="xs:string" minOccurs="0"/>
+			<xs:element name="Name" type="common:NameType" minOccurs="0"/>
+			<xs:element name="AdditionalNames" type="common:NameTypeList" minOccurs="0"/>
+			<xs:element name="IdInfo" type="common:IDInfoType" minOccurs="0"/>
+			<xs:element name="AdditionalIdInfoList" type="common:IDInfoListType" minOccurs="0"/>
+			<xs:element name="Address" type="common:AddressType" minOccurs="0"/>
+			<xs:element name="AdditionalAddressList" type="common:AddressListType" minOccurs="0"/>
+			<xs:element name="Gender" type="common:Gender" minOccurs="0"/>
+			<xs:element name="DateOfBirth" type="common:Date" minOccurs="0"/>
+			<xs:element name="Nationality" type="xs:string" minOccurs="0"/>
+			<xs:element name="ContactInfoList" type="common:ContactInfoListType" minOccurs="0"/>
+			<xs:element name="CustomerSegment" type="xs:string" minOccurs="0"/>
+			<xs:element name="CustomerLevel" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+
+	<xs:complexType name="ContactInfoType">
+		<xs:all>
+			<!--Mobile - LandLine - Email  - Fax  -->
+			<xs:element name="ContactType" type="xs:string" minOccurs="0"/>
+			<xs:element name="ContactValue" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="ContactInfoListType">
+		<xs:sequence>
+			<xs:element name="ContactInfo" type="common:ContactInfoType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="AddressType">
+		<xs:all>
+			<xs:element name="AddressId" type="xs:string" minOccurs="0"/>
+			<xs:element name="AddressType" type="xs:string" minOccurs="0"/>
+			<xs:element name="Address" type="xs:string" minOccurs="0"/>
+			<xs:element name="AddressDetails" type="xs:string" minOccurs="0"/>
+			<xs:element name="FlatNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="BuildingNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="BuildingName" type="xs:string" minOccurs="0"/>
+			<xs:element name="HouseNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="WayNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="WayName" type="xs:string" minOccurs="0"/>
+			<xs:element name="Wilayat" type="xs:string" minOccurs="0"/>
+			<xs:element name="Village" type="xs:string" minOccurs="0"/>
+			<xs:element name="District" type="xs:string" minOccurs="0"/>
+			<xs:element name="AreaCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="Governorate" type="xs:string" minOccurs="0"/>
+			<xs:element name="POBox" type="xs:string" minOccurs="0"/>
+			<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="PostalAddress" type="xs:string" minOccurs="0"/>
+			<xs:element name="ZipCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="City" type="xs:string" minOccurs="0"/>
+			<xs:element name="Country" type="xs:string" minOccurs="0"/>
+			<xs:element name="AddressArea" type="xs:string" minOccurs="0"/>
+			<xs:element name="AddressBlock" type="xs:string" minOccurs="0"/>
+			<xs:element name="Directions" type="xs:string" minOccurs="0"/>
+			<xs:element name="Floor" type="xs:string" minOccurs="0"/>
+			<xs:element name="Zone" type="xs:string" minOccurs="0"/>
+			<xs:element name="Checked" type="xs:string" minOccurs="0"/>
+			<xs:element name="Action" type="common:Action" minOccurs="0"/>
+			<xs:element name="CompoundName" type="xs:string" minOccurs="0"/>
+			<xs:element name="VillaNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="AddressListType">
+		<xs:sequence>
+			<xs:element name="Address" type="common:AddressType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IDInfoType">
+		<xs:all>
+			<xs:element name="IdCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="IdType" type="xs:string" minOccurs="0"/>
+			<xs:element name="IdIssuer" type="xs:string" minOccurs="0"/>
+			<xs:element name="IdIssueDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="IdIssueDateHijri" type="common:Date" minOccurs="0"/>
+			<xs:element name="IdExpiryDate" type="common:Date" minOccurs="0"/>
+			<xs:element name="IdExpiryDateHijri" type="common:Date" minOccurs="0"/>
+			<xs:element name="HijriFlag" type="common:Boolean" minOccurs="0"/>
+			<xs:element name="IdCodeOld" type="xs:string" minOccurs="0"/>
+			<xs:element name="IdTypeOld" type="xs:string" minOccurs="0"/>
+			<xs:element name="Action" type="common:Action" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="IDInfoListType">
+		<xs:sequence>
+			<xs:element name="IdInfo" type="common:IDInfoType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="NameTypeList">
+		<xs:sequence>
+			<xs:element name="Name" type="common:NameType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AccountList">
+		<xs:sequence>
+			<xs:element name="Account" type="common:AccountType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="AccountType">
+		<xs:sequence>
+			<xs:element name="AccountId" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccountCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="PaidMode" type="xs:string" minOccurs="0"/>
+			<xs:element name="Subscriber" type="common:SubscriberType" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="Customer" type="common:Customer" minOccurs="0"/>
+			<xs:element name="BalanceResults" type="common:BalanceResultList" minOccurs="0"/>
+			<xs:element name="AccountCreditLimits" type="common:AccountCreditLimitList" minOccurs="0"/>
+			<xs:element name="BillInfo" type="common:BillInfoType" minOccurs="0" />
+			<xs:element name="AdjustmentInfoList" type="common:AdjustmentInfoListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+
+
+	<xs:complexType name="BalanceResultList">
+		<xs:sequence>
+			<xs:element name="BalanceResult" type="common:BalanceResult" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="OperationDetails">
+		<xs:all>
+			<xs:element name="Amount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="TransferType" type="xs:string" minOccurs="0"/>
+			<xs:element name="FreeUnitType" type="xs:string" minOccurs="0"/>
+			<xs:element name="HandlingFeeAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="HandlingChargeFlag" type="xs:string" minOccurs="0"/>
+			<xs:element name="Remarks" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+	<xs:complexType name="BalanceResult">
+		<xs:sequence>
+			<xs:element name="BalanceType" type="xs:string" minOccurs="0"/>
+			<xs:element name="totalAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:string" minOccurs="0"/>
+			<xs:element name="BalanceDetails" type="common:BalanceDetailsType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="BalanceDetailsType">
+		<xs:sequence>
+			<xs:element name="BalanceInstanceID" type="xs:integer" minOccurs="0"/>
+			<xs:element name="BalanceAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="InitialAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:string" minOccurs="0"/>
+			<xs:element name="BalanceType" type="xs:string" minOccurs="0"/>
+			<xs:element name="BalanceTypeName" type="xs:string" minOccurs="0"/>
+			<xs:element name="EffectiveTime" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="ExpireTime" type="common:DateTime" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="AccountCreditLimitList">
+		<xs:sequence>
+			<xs:element name="AccountCreditLimit" type="common:AccountCreditLimit" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AccountCreditLimit">
+		<xs:sequence>
+			<xs:element name="CreditLimitType" type="xs:string" minOccurs="0"/>
+			<xs:element name="CreditLimitTypeName" type="xs:string" minOccurs="0"/>
+			<xs:element name="TotalCreditAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="TotalUsageAmount" type="xs:decimal" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="TotalRemainAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:string" minOccurs="0"/>
+			<xs:element name="CreditAmountInfo" type="common:CreditAmountInfo" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="CreditAmountInfo">
+		<xs:sequence>
+			<xs:element name="CreditInstID" type="xs:integer" minOccurs="0"/>
+			<xs:element name="LimitClass" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="Amount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="EffectiveTime" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="ExpireTime" type="common:DateTime" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="SubscriberLifeCycle">
+		<xs:sequence>
+			<xs:element name="CurrentStatusCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="StatusReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="StatusDateTime" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="ActiveDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="LifeCycleStatusList" type="common:LifeCycleStatusList" minOccurs="0"/>
+			<xs:element name="IsRechargeBlackListed" type="common:Boolean" minOccurs="0"/>
+			<xs:element name="FraudTimes" type="xs:integer" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ProductOfferList">
+		<xs:sequence>
+			<xs:element name="ProductOffer" type="common:ProductOffer" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+
+
+	<xs:complexType name="FreeUnitUsageList">
+		<xs:sequence>
+			<xs:element name="FreeUnitUsage" type="common:FreeUnitUsage" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FreeUnitUsage">
+		<xs:sequence>
+			<xs:element name="FreeUnitInstanceId" type="xs:string" minOccurs="0"/>
+			<xs:element name="FreeUnitName" type="xs:string" minOccurs="0"/>
+			<xs:element name="FreeUnitType" type="xs:string" minOccurs="0"/>
+			<xs:element name="UnitMeasurementId" type="xs:integer" minOccurs="0"/>
+			<xs:element name="UnitMeasurementName" type="xs:string" minOccurs="0"/>
+			<xs:element name="UnitsInitialNumber" type="xs:integer" minOccurs="0"/>
+			<xs:element name="UnitsUnUsedAmount" type="xs:integer" minOccurs="0"/>
+			<xs:element name="UnitsUsedAmount" type="xs:integer" minOccurs="0"/>
+			<xs:element name="UsageStartDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="UsageEndDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="FreeUnitDetails" type="common:FreeUnitDetailsList" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FreeUnitDetailsList">
+		<xs:sequence>
+			<xs:element name="FreeUnitDetails" type="common:FreeUnitDetails" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FreeUnitDetails">
+		<xs:sequence>
+			<xs:element name="FreeUnitInstanceId" type="xs:string" minOccurs="0"/>
+			<xs:element name="FreeUnitInitialAmount" type="xs:string" minOccurs="0"/>
+			<xs:element name="FreeUnitCurrentAmount" type="xs:integer" minOccurs="0"/>
+			<xs:element name="EffectiveDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="ExpiryDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="FreeUnitOrigin" type="common:FreeUnitOrigin" minOccurs="0"/>
+			<xs:element name="RollOverFlag" type="xs:string" minOccurs="0"/>
+			<xs:element name="RollOveredTime" type="common:DateTime" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FreeUnitOrigin">
+		<xs:sequence>
+			<xs:element name="FreeUnitOriginType" type="xs:string" minOccurs="0"/>
+			<xs:element name="OfferingKey" type="common:OfferingKey" minOccurs="0"/>
+			<xs:element name="PlanId" type="xs:integer" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="OfferingKey">
+		<xs:sequence>
+			<xs:element name="OfferingId" type="xs:integer" minOccurs="0"/>
+			<xs:element name="PurchaseSeq" type="xs:integer" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="Boolean">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1"/>
+			<xs:enumeration value="Y" id="Yes"/>
+			<xs:enumeration value="N" id="No"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="LifeCycleStatusList">
+		<xs:sequence>
+			<xs:element name="LifeCycleStatus" type="common:LifeCycleStatusType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="LifeCycleStatusType">
+		<xs:sequence>
+			<xs:element name="StatusCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="StatusName" type="xs:string" minOccurs="0"/> 
+			<xs:element name="StatusDesc" type="xs:string" minOccurs="0"/>
+			<xs:element name="StatusExpirationTime" type="common:DateTime" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="DateTime">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="30"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="NameType">
+		<xs:all>
+			<xs:element name="Title" type="xs:string" minOccurs="0"/>
+			<xs:element name="FirstName" type="xs:string" minOccurs="0"/>
+			<xs:element name="MiddleName" type="xs:string" minOccurs="0"/>
+			<xs:element name="LastName" type="xs:string" minOccurs="0"/>
+			<xs:element name="FatherName" type="xs:string" minOccurs="0"/>
+			<xs:element name="GrandFatherName" type="xs:string" minOccurs="0"/>
+			<xs:element name="FamilyName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_Title" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_FirstName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_MiddleName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_LastName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_FatherName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_GrandFatherName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_FamilyName" type="xs:string" minOccurs="0"/>
+			<xs:element name="WomenName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_WomenName" type="xs:string" minOccurs="0"/>
+			<xs:element name="FullName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_FullName" type="xs:string" minOccurs="0"/>
+			<xs:element name="MotherName" type="xs:string" minOccurs="0"/>
+			<xs:element name="MotherSecondName" type="xs:string" minOccurs="0"/>
+			<xs:element name="MotherThirdName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_MotherName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_MotherSecondName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_MotherThirdName" type="xs:string" minOccurs="0"/>
+			<xs:element name="Suffix" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_Suffix" type="xs:string" minOccurs="0"/>
+			<xs:element name="NickName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_NickName" type="xs:string" minOccurs="0"/>
+			<xs:element name="SpouseName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AR_SpouseName" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:simpleType name="SubscriberNo">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="PartyType">
+		<xs:choice>
+			<!--Later we may add other entities like >  Service Provider or Subscriber ...-->
+			<xs:element name="Organization" type="common:OrganizationType" minOccurs="0"/>
+			<xs:element name="SoftwareApplication" type="common:SoftwareApplication" minOccurs="0"/>
+			<xs:element name="Subscriber" type="common:SubscriberType" minOccurs="0"/>
+			<xs:element name="Account" type="common:AccountType" minOccurs="0"/>
+			<xs:element name="MemberGroup" type="common:MemberGroupType" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="SoftwareApplication">
+		<xs:all>
+			<xs:element name="ApplicationReferenceId" type="xs:string" minOccurs="0"/>
+			<xs:element name="RedirectURL" type="xs:string" minOccurs="0"/>
+			<xs:element name="Local" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="OrganizationType">
+		<xs:all>
+			<xs:element name="ShortCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="MNOShortCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="OperatorUserName" type="xs:string" minOccurs="0"/>
+			<xs:element name="ParentServiceProvider" type="common:ServiceProviderType" minOccurs="0"/>
+			<xs:element name="OrganizationId" type="xs:string" minOccurs="0"/>
+			<xs:element name="SecurityInfoType" type="common:SecurityInfoType" minOccurs="0"/>
+			<xs:element name="AccountBalanceDetails" type="common:AccountBalanceType" minOccurs="0"/>
+			<xs:element name="ChildOrganizationList" type="common:OrganizationListType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="OrganizationListType">
+		<xs:sequence>
+			<xs:element name="Organization" type="common:OrganizationType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="SecurityInfoType">
+		<xs:sequence>
+			<xs:element name="UserName" type="xs:string" minOccurs="0"/>
+			<xs:element name="Password" type="xs:string" minOccurs="0"/>
+			<!--as per the ISDs API Caller Key or Initiator System Key-->
+			<xs:element name="EncrptionKeyOwner" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AccountBalanceType">
+		<xs:sequence>
+			<!--AccountType Of AccountBalance-->
+			<xs:element name="AccountTypeAlias" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccountTypeName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccountHolderPublicName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccountNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="Currency" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccountStatus" type="xs:string" minOccurs="0"/>
+			<xs:element name="AvailableBalance" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="ReservedBalance" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="UnclearedBalance" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CurrentBalance" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+			<!--as per the ISDs API Caller Key or Initiator System Key-->
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="AdjustmentDetailsType">
+		<xs:sequence>
+			<xs:element name="AdjustmentReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="AdjustmentDescription" type="xs:string" minOccurs="0"/>
+			<xs:element name="PaymentList" type="common:PaymentListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="PaymentListType">
+		<xs:sequence>
+			<xs:element name="PaymentDetails" type="common:PaymentType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="PaymentType">
+		<xs:all>
+			<xs:element name="PaymentId" type="xs:string" minOccurs="0"/>
+			<xs:element name="PaymentAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="PaymentReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="PaymentDescription" type="xs:string" minOccurs="0"/>
+			<xs:element name="FreeUnitType" type="xs:string" minOccurs="0"/>
+			<xs:element name="BalanceType" type="xs:string" minOccurs="0"/>
+			<xs:element name="AdjustmentType" type="xs:string" minOccurs="0"/>
+			<xs:element name="PaymentDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="ChargeCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="Currency" type="xs:string" minOccurs="0"/>
+			<xs:element name="CreditCard" type="common:CreditCardDetailsType" minOccurs="0"/>
+			<xs:element name="BankDetails" type="common:BankDetailsType" minOccurs="0"/>
+			<xs:element name="Receipt" type="common:ReceiptInfo" minOccurs="0"/>
+			<xs:element name="SourceReference" type="xs:string" minOccurs="0"/>
+			<xs:element name="MerchantAccount" type="xs:string" minOccurs="0"/>
+			<xs:element name="Remarks" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="BankDetailsType">
+		<xs:all>
+			<xs:element name="ChequeNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExpiryDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankAccountNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankAccountHolderName" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankAccountType" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankTransactionId" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankName" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="BranchName" type="xs:string" minOccurs="0"/>
+			<xs:element name="BranchCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankCollectionNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="CreditCardDetailsType">
+		<xs:all>
+			<xs:element name="CardNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="MaskedCardNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="CardType" type="xs:string" minOccurs="0"/>
+			<xs:element name="CardBankReference" type="xs:string" minOccurs="0"/>
+			<xs:element name="CardProvider" type="xs:string" minOccurs="0"/>
+			<xs:element name="CardHolderName" type="xs:string" minOccurs="0"/>
+			<xs:element name="AuthorizationNumber" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExpiryDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="Address1" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankName" type="xs:string" minOccurs="0"/>
+			<xs:element name="BankCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="Issuer" type="xs:string" minOccurs="0"/>
+			<xs:element name="ReceiptId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExpiryMonth" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExpiryYear" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+	<xs:complexType name="ReceiptInfo">
+		<xs:sequence>
+			<xs:element name="ReceiptId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ReceiptNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="ReceiptAmount" type="xs:float" minOccurs="0"/>
+			<xs:element name="ReceiptDate" type="common:DateTime" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MerchantInfo">
+		<xs:sequence>
+			<xs:element name="MerchantId" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="TransactionType">
+		<xs:all>
+			<xs:element name="isReversalTransaction" type="common:Boolean" minOccurs="0"/>
+			<xs:element name="TransactionId" type="xs:string" minOccurs="0"/>
+			<xs:element name="TransactionReferenceId" type="xs:string" minOccurs="0"/>
+			<xs:element name="Initiator" type="common:PartyType" minOccurs="0"/>
+			<xs:element name="Receiver" type="common:PartyType" minOccurs="0"/>
+			<xs:element name="Payment" type="common:PaymentType" minOccurs="0"/>
+			<xs:element name="Merchant" type="common:MerchantInfo" minOccurs="0"/>
+			<xs:element name="StartingDateTime" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="EndDateTime" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="TransactionReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="TransactionReasonType" type="xs:string" minOccurs="0"/>
+			<xs:element name="FailureReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="TransactionStatus" type="xs:string" minOccurs="0"/>
+			<xs:element name="TransactionFailureReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="OriginatorDevice" type="common:DeviceType" minOccurs="0"/>
+			<xs:element name="Remarks" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="VoucherType">
+		<xs:all>
+			<xs:element name="VoucherId" type="xs:string" minOccurs="0"/>
+			<xs:element name="VoucherSerialNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="VoucherPinNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="VoucherTypeName" type="xs:string" minOccurs="0"/>
+			<xs:element name="VoucherProviderName" type="xs:string" minOccurs="0"/>
+			<xs:element name="VoucherPrinterName" type="xs:string" minOccurs="0"/>
+			<xs:element name="VouchExpirationDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="RequestorDevice" type="common:DeviceType" minOccurs="0"/>
+			<xs:element name="VoucherExtendPeriod" type="xs:integer" minOccurs="0"/>
+			<xs:element name="IsEVoucher" type="xs:string" minOccurs="0"/>
+			<xs:element name="PINNubmer" type="xs:string" minOccurs="0"/>
+			<xs:element name="RechargeAmount" type="xs:long" minOccurs="0"/>
+			<xs:element name="LayoutId" type="xs:integer" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="OfferOrder">
+		<xs:sequence>
+			<xs:element name="OfferOrderId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ProductOffer" type="common:ProductOffer" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="Subscriber" type="common:SubscriberType" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="Payment" type="common:PaymentType" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="SalesPerson" type="common:SalesPerson" minOccurs="0"/>
+			<xs:element name="MemberGroup" type="common:MemberGroupType" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="Remarks" type="xs:string" minOccurs="0"/>
+			<xs:element name="OrderDetails" type="common:OrderDetailsType" minOccurs="0"/>
+			<xs:element name="Reason" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="OrderDetailsType">
+		<xs:all>
+			<xs:element name="OrderOption" type="xs:string" minOccurs="0"/>
+			<xs:element name="OrderDuration" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="MemberGroupType">
+		<xs:sequence>
+			<xs:element name="GroupId" type="xs:string" minOccurs="0"/>
+			<xs:element name="GroupCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="GroupName" type="xs:string" minOccurs="0"/>
+			<xs:element name="Account" type="common:AccountType" minOccurs="0"/>
+			<xs:element name="ActionType" type="xs:string" minOccurs="0"/>
+			<xs:element name="Subscriber" type="common:SubscriberType" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="FreeUnitUsages" type="common:FreeUnitUsageList" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="GroupListType">
+		<xs:sequence>
+			<xs:element name="Group" type="common:MemberGroupType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="PaidMode">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="0" id="Prepaid"/>
+			<xs:enumeration value="1" id="Postpaid"/>
+			<xs:enumeration value="2" id="Hybrid"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IMSI">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ICCID">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IMEI">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="ProductOffer">
+		<xs:all>
+			<xs:element name="Id" type="xs:string" minOccurs="0"/>
+			<xs:element name="ProductOfferId" type="xs:string" minOccurs="0"/>
+			<xs:element name="PurchaseSeq" type="xs:string" minOccurs="0"/>
+			<xs:element name="Name" type="xs:string" minOccurs="0"/>
+			<xs:element name="Description" type="xs:string" minOccurs="0"/>
+			<xs:element name="Brand" type="xs:string" minOccurs="0"/>
+			<xs:element name="Status" type="xs:string" minOccurs="0"/>
+			<xs:element name="StatusDetail" type="xs:string" minOccurs="0"/>
+			<xs:element name="StatusChangeTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="Category" type="xs:string" minOccurs="0"/>
+			<xs:element name="isPrimaryOffer" type="xs:string" minOccurs="0"/>
+			<xs:element name="isBundle" type="xs:string" minOccurs="0"/>
+			<xs:element name="ProductOfferType" type="xs:string" minOccurs="0"/>
+			<xs:element name="ProductOfferSubType" type="xs:string" minOccurs="0"/>
+			<xs:element name="ProductOfferOption" type="xs:string" minOccurs="0"/>
+			<xs:element name="RelatedPrimaryProductOfferId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ParentProductOfferId" type="xs:string" minOccurs="0"/>
+			<xs:element name="EffectModeInfo" type="common:EffectModeType" minOccurs="0"/>
+			<xs:element name="RenewalDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="ProductPriceList" type="common:ProductPriceListType" minOccurs="0"/>
+			<xs:element name="RelatedProductOfferList" type="common:ProductOfferList" minOccurs="0"/>
+			<xs:element name="SalesPerson" type="common:SalesPerson" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:simpleType name="Action">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1"/>
+			<xs:enumeration value="U" id="Update"/>
+			<xs:enumeration value="I" id="Insert"/>
+			<xs:enumeration value="D" id="Delete"/>
+			<xs:enumeration value="A" id="Add"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="EffectModeType">
+		<xs:all>
+			<xs:element name="EffectiveMode" type="xs:string" minOccurs="0"/>
+			<xs:element name="EffectiveDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="ExpiryDate" type="common:DateTime" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="ProductPriceType">
+		<xs:all>
+			<xs:element name="ChargeAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="ChargeCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="ChargeType" type="xs:string" minOccurs="0"/>
+			<xs:element name="ChargeUpFront" type="xs:string" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="CUGInfo">
+		<xs:all>
+			<xs:element name="CUGID" type="xs:string" minOccurs="0"/>
+			<xs:element name="CUGName" type="xs:string" minOccurs="0"/>
+			<xs:element name="ProductOffer" type="common:ProductOffer" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+	<xs:complexType name="ProductPriceListType">
+		<xs:sequence>
+			<xs:element name="ProductPrice" type="common:ProductPriceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Product">
+		<xs:all>
+			<xs:element name="ProductId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ProductCode" type="xs:string" minOccurs="0"/>
+			<!--ProductCode is temporary field to hold UCMP ProductCode (the 7 digit code) used in RPC-BIP-->
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="ProductListType">
+		<xs:sequence>
+			<xs:element name="Product" type="common:Product" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<xs:complexType name="SalesPerson">
+		<xs:all>
+			<xs:element name="SalesPersonId" type="xs:string" minOccurs="0"/>
+			<xs:element name="SalesCategory" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:simpleType name="Date">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+
+	<xs:complexType name="BillInfoType">
+		<xs:all>
+			<xs:element name="UnbilledInfoList" type="common:UnbilledInfoListType" minOccurs="0"/>
+			<xs:element name="OutStandingFeeList" type="common:OutStandingFeeListType" minOccurs="0"/>
+			<xs:element name="CharacteristicValueList" type="common:CharacteristicValueListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+
+	<xs:complexType name="UnbilledInfoListType">
+		<xs:sequence>
+			<xs:element name="UnbilledInfo" type="common:UnbilledInfoType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="OutStandingFeeListType">
+		<xs:sequence>
+			<xs:element name="OutStandingFee" type="common:OutStandingFee" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="OutStandingFee">
+		<xs:sequence>
+			<xs:element name="BillCycleInfo" type="common:BillCycleInfo" minOccurs="0"/>
+			<xs:element name="OutStandingDetailList" type="common:OutStandingDetailListType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="OutStandingDetailListType">
+		<xs:sequence>
+			<xs:element name="OutStandingDetail" type="common:OutStandingDetail" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+	<xs:complexType name="UnbilledInfoType">
+		<xs:sequence>
+			<xs:element name="BillChargeID" type="xs:long" minOccurs="0"/>
+			<xs:element name="BillCycleInfo" type="common:BillCycleInfo" minOccurs="0"/>
+			<xs:element name="Category" type="xs:string" minOccurs="0"/>
+			<xs:element name="RecurringCharge" type="common:RecurringChargeType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType> 
+
+	<xs:complexType name="RecurringChargeType">
+		<xs:sequence>
+			<xs:element name="OfferingId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ChargeAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType> 
+
+	<xs:complexType name="BillCycleInfo">
+		<xs:sequence>
+			<xs:element name="BillCycleID" type="xs:string" minOccurs="0"/>
+			<xs:element name="BillCycleBeginTime" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="BillCycleEndTime" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="DueDate" type="common:DateTime" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+
+	<xs:complexType name="OutStandingDetail">
+		<xs:sequence>
+			<xs:element name="OutStandingAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType> 
+
+
+
+	<xs:complexType name="InvoiceInfoType">
+		<xs:sequence>
+			<xs:element name="InvoiceId" type="xs:string" minOccurs="0"/>
+			<xs:element name="InvoiceNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="InvoiceAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="OpenAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="InvoiceDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="DueDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="SettleDate" type="common:DateTime" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:string" minOccurs="0"/>
+			<xs:element name="Status" type="xs:string" minOccurs="0"/>
+			<xs:element name="BillCycleInfo" type="common:BillCycleInfo" minOccurs="0"/>
+			<xs:element name="CustomerCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="Account" type="common:AccountType" minOccurs="0"/>
+			<xs:element name="TransType" type="xs:string" minOccurs="0"/>
+			<xs:element name="InvoiceDetail" type="common:InvoiceDetailType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType> 
+
+	<xs:complexType name="InvoiceDetailType">
+		<xs:sequence>
+			<xs:element name="InvoiceID" type="xs:string" minOccurs="0"/>
+			<xs:element name="ServiceCategory" type="xs:string" minOccurs="0"/>
+			<xs:element name="ChargeAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="OpenAmount" type="xs:decimal" minOccurs="0"/>
+			<xs:element name="CurrencyID" type="xs:string" minOccurs="0"/>
+			<xs:element name="Status" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType> 
+
+
+	<xs:complexType name="ConsumptionLimit">
+		<xs:all>
+			<xs:element name="ServiceType" type="xs:string" minOccurs="0"/>
+			<xs:element name="Limit" type="xs:string" minOccurs="0"/>
+			<xs:element name="Unit" type="xs:string" minOccurs="0"/>
+			<xs:element name="NotifyLimit" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>  
+
+	<xs:complexType name="ConsumptionLimitListType">
+		<xs:sequence>
+			<xs:element name="ConsumptionLimit" type="common:ConsumptionLimit" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+
+
+	<!--NPC OBjects - Start-->
+	<xs:simpleType name="Comments">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1000"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IDNumber">
+		<xs:restriction base="xs:string">
+			<xs:length value="19" fixed="true"/>
+			<xs:pattern value="[A-Za-z0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageCode">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="80"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageOriginator">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="8"/>
+			<xs:pattern value="[A-Za-z0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="NewRoute">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="NPDateFormat">
+		<xs:restriction base="xs:string">
+			<xs:length value="14" fixed="true"/>
+			<xs:pattern value="[0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="NPDateFormat2">
+		<xs:restriction base="xs:string">
+			<xs:length value="8" fixed="true"/>
+			<xs:pattern value="[0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ParticipantId">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="8"/>
+			<xs:pattern value="[A-Za-z0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PostCode">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="10"/>
+			<xs:pattern value="[0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PassPortDataType">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="15"/>
+			<xs:pattern value="[A-Za-z0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RejectCode">
+		<xs:restriction base="xs:string">
+			<xs:length value="4" fixed="true"/>
+			<xs:pattern value="[A-Za-z0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ServiceType">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="30"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SIMCardNumType">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="20"/>
+			<xs:pattern value="[A-Za-z0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TelephoneNumber">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="15"/>
+			<xs:pattern value="[0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AlphaNumLen15">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="15"/>
+			<xs:pattern value="[A-Za-z0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DecimalLen10">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="10"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DigitsLen13">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="13"/>
+			<xs:pattern value="[0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DigitsLen11">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="11"/>
+			<xs:pattern value="[0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DigitsLen14">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="14"/>
+			<xs:pattern value="[0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Len10Str">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Len20Str">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Len24Str">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="24"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Len50Str">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="50"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Len100Str">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="100"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Flag">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="true|false"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+
+
+
+	<xs:complexType name="BulkSyncMessageType">
+		<xs:sequence>
+			<xs:element name="MessageID" type="common:Len20Str" minOccurs="1"/>
+			<xs:element name="MessageCode" type="common:MessageCode" minOccurs="1"/>
+			<xs:element name="SyncID" type="common:IDNumber" minOccurs="0"/>
+			<xs:element name="StartDate" type="common:NPDateFormat" minOccurs="0"/>
+			<xs:element name="EndDate" type="common:NPDateFormat" minOccurs="0"/>
+			<xs:element name="Comments1" type="common:Comments" minOccurs="0"/>
+			<xs:element name="Comments2" type="common:Comments" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SubscriberDataType">
+		<xs:sequence>
+			<xs:element name="CompanyFlag" type="common:Flag" minOccurs="1"/>
+			<xs:element name="CorporationName" type="common:Len100Str" minOccurs="0"/>
+			<xs:element name="Name" type="common:Len50Str" minOccurs="0"/>
+			<xs:element name="AccountNum" type="common:Len24Str" minOccurs="1"/>
+			<xs:element name="SIMCardNum" type="common:SIMCardNumType" minOccurs="0"/>
+			<xs:element name="NIC" type="common:DigitsLen14" minOccurs="0"/>
+			<xs:element name="CNIC" type="common:DigitsLen13" minOccurs="0"/>
+			<xs:element name="PassportNum" type="common:PassPortDataType" minOccurs="0"/>
+			<xs:element name="OtherId" type="common:AlphaNumLen15" minOccurs="0"/>
+			<xs:element name="DateOfBirth" type="common:NPDateFormat2" minOccurs="0"/>
+			<xs:element name="ContactPhone" type="common:Len50Str" minOccurs="0"/>
+			<xs:element name="Fax" type="common:Len50Str" minOccurs="0"/>
+			<xs:element name="City" type="common:Len50Str" minOccurs="0"/>
+			<xs:element name="Street" type="common:Len50Str" minOccurs="0"/>
+			<xs:element name="Number" type="common:Len10Str" minOccurs="0"/>
+			<xs:element name="Locality" type="common:Len50Str" minOccurs="0"/>
+			<xs:element name="PostCode" type="common:PostCode" minOccurs="0"/>
+			<xs:element name="GroupID" type="common:Len20Str" minOccurs="0"/>
+			<xs:element name="AuthorizedPersonName" type="common:Len100Str" minOccurs="0"/>
+			<xs:element name="CorporationAddress" type="common:Len50Str" minOccurs="0"/>
+			<xs:element name="CommercialRegistrationNum" type="common:Len50Str" minOccurs="0"/>
+			<xs:element name="TaxRegistrationNum" type="common:Len50Str" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="NumberDataType">
+		<xs:sequence>
+			<xs:element name="NumberFrom" type="common:TelephoneNumber" minOccurs="1"/>
+			<xs:element name="NumberTo" type="common:TelephoneNumber" minOccurs="0"/>
+			<xs:element name="DataNumber" type="common:TelephoneNumber" minOccurs="0"/>
+			<xs:element name="FaxNumber" type="common:TelephoneNumber" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PortMessageType">
+		<xs:sequence>
+			<xs:element name="MessageID" type="common:Len20Str" minOccurs="1"/>
+			<xs:element name="MessageCode" type="common:MessageCode" minOccurs="1"/>
+			<xs:element name="ServiceType" type="common:ServiceType" minOccurs="1" default="MOBILE"/>
+			<xs:element name="PortID" type="common:IDNumber" minOccurs="0"/>
+			<xs:element name="NumbersToPort" type="common:NumberDataType" minOccurs="1" maxOccurs="10"/>
+			<xs:element name="PortReqFormID" type="common:AlphaNumLen15" minOccurs="0"/>
+			<xs:element name="DonorID" type="common:ParticipantId" minOccurs="0"/>
+			<xs:element name="RecipientID" type="common:ParticipantId" minOccurs="0"/>
+			<xs:element name="OriginatorID" type="common:ParticipantId" minOccurs="0"/>
+			<xs:element name="ResponseDueDate" type="common:NPDateFormat" minOccurs="0"/>
+			<xs:element name="NewRoute" type="common:NewRoute" minOccurs="0"/>
+			<xs:element name="NpDueDate" type="common:NPDateFormat" minOccurs="0"/>
+			<xs:element name="RejectCode" type="common:RejectCode" minOccurs="0"/>
+			<xs:element name="RejectedMessageCode" type="common:MessageCode" minOccurs="0"/>
+			<xs:element name="TransferFee" type="common:DecimalLen10" minOccurs="0"/>
+			<xs:element name="AverageInvoiceFee" type="common:DecimalLen10" minOccurs="0"/>
+			<xs:element name="InvoiceDate" type="common:NPDateFormat2" minOccurs="0"/>
+			<xs:element name="PaymentDue" type="common:DecimalLen10" minOccurs="0"/>
+			<xs:element name="SubscriberData" type="common:SubscriberDataType" minOccurs="0"/>
+			<xs:element name="Comments1" type="common:Comments" minOccurs="0"/>
+			<xs:element name="Comments2" type="common:Comments" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="NPCMessageType">
+		<xs:choice maxOccurs="100">
+			<xs:element name="PortMessage" type="common:PortMessageType" minOccurs="0"/>
+			<xs:element name="BulkSyncMessage" type="common:BulkSyncMessageType" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="NPCData">
+		<xs:sequence>
+			<xs:element name="NPCMessages" type="common:NPCMessageType" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!--NPC OBjects - End -->
+
+
+	<xs:complexType name="CorporateInfoType">
+		<xs:all>
+			<xs:element name="CorporateID" type="xs:string" minOccurs="0"/>
+			<xs:element name="CorporateName" type="xs:string" minOccurs="0"/>
+			<xs:element name="Organization" type="xs:string" minOccurs="0"/>
+			<xs:element name="SPOCSubscriber" type="common:SubscriberType" minOccurs="0"/>
+			<xs:element name="GroupList" type="common:GroupListType" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+
+	<xs:complexType name="CorporateInfoListType">
+		<xs:sequence>
+			<xs:element name="CorporateInfo" type="common:CorporateInfoType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="DeviceInfoListType">
+		<xs:sequence>
+			<xs:element name="DeviceInfo" type="common:DeviceType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

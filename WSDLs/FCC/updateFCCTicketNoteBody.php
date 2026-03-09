@@ -1,0 +1,16 @@
+<?PHP
+ $updateFCCTicketNoteBody='<web:updateFCCTicketNoteRequest>
+         <msgRqHdr>
+            <RqUID>?</RqUID>
+            <ChannelId>?</ChannelId>
+            <!--Optional:-->
+            <ClientDt>?</ClientDt>
+         </msgRqHdr>
+         <ticketId>
+            <id>'.$FCCID.'</id>
+            <systemId>FCC</systemId>
+         </ticketId>
+         <note>'.$message.'</note>
+      </web:updateFCCTicketNoteRequest>
+';
+?>

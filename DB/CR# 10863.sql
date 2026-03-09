@@ -1,0 +1,1 @@
+ALTER TABLE `aims_item_comments` CHANGE  `comment`  `comment` TEXT CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL

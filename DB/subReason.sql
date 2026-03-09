@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_closing_reason` ADD  `status` VARCHAR( 50 ) NOT NULL DEFAULT  'Closed';

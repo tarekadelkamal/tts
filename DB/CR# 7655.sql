@@ -1,0 +1,1 @@
+ALTER TABLE `aims_custom_field_menu_values` ADD INDEX ( `custom_field_id` );

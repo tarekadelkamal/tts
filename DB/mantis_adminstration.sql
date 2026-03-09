@@ -1,0 +1,1 @@
+UPDATE `menus` SET `action`='static_pages/adminstration', `type`='1' WHERE (`id`='5') LIMIT 1

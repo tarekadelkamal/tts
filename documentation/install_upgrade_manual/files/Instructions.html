@@ -1,0 +1,335 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><title>Upgrade Instructions</title>
+<meta http-equiv="Content-Style-Type" content="text/css">
+<style type="text/css"><!--
+body {
+  margin: 5px 5px 5px 5px;
+  background-color: #ffffff;
+}
+/* ========== Text Styles ========== */
+hr { color: #000000}
+body, table /* Font Style */
+{
+ font-size: 10pt;
+ font-family: 'Arial', 'Helvetica', sans-serif;
+ font-style: normal;
+ font-weight: normal;
+ color: #000000;
+ text-decoration: none;
+}
+span.rvts1 /* Heading */
+{
+ font-weight: bold;
+ color: #0000ff;
+}
+span.rvts2 /* Subheading */
+{
+ font-weight: bold;
+ color: #000080;
+}
+span.rvts3 /* Keywords */
+{
+ font-style: italic;
+ color: #800000;
+}
+a.rvts4, span.rvts4 /* Jump 1 */
+{
+ color: #008000;
+ text-decoration: underline;
+}
+a.rvts5, span.rvts5 /* Jump 2 */
+{
+ color: #008000;
+ text-decoration: underline;
+}
+span.rvts6 /* Font Hint */
+{
+ color: #a0a0a0;
+}
+span.rvts7 /* Font Hint Title */
+{
+ font-size: 15pt;
+ font-family: 'Tahoma', 'Geneva', sans-serif;
+ font-weight: bold;
+ color: #696969;
+}
+span.rvts8 /* Font Hint Bold */
+{
+ font-weight: bold;
+ color: #a0a0a0;
+}
+span.rvts9 /* Font Hint Italic */
+{
+ font-style: italic;
+ color: #a0a0a0;
+}
+span.rvts10
+{
+ font-weight: bold;
+}
+span.rvts11
+{
+ font-weight: bold;
+ text-decoration: underline;
+}
+a.rvts12, span.rvts12
+{
+ text-decoration: underline;
+}
+a.rvts12:hover { color: #0000ff; }
+span.rvts13
+{
+ font-style: italic;
+}
+span.rvts14
+{
+ font-style: italic;
+ font-weight: bold;
+}
+span.rvts15
+{
+ font-style: italic;
+ color: #ff0000;
+}
+span.rvts16
+{
+ color: #ff0000;
+}
+a.rvts17, span.rvts17
+{
+ color: #0000ff;
+ text-decoration: underline;
+}
+a.rvts17:hover { color: #0000ff; }
+span.rvts18
+{
+ font-style: italic;
+ font-weight: bold;
+ color: #ff0000;
+}
+span.rvts19 /* Font Style */
+{
+ font-size: 16pt;
+ font-family: 'Segoe UI';
+ color: #ffffff;
+}
+span.rvts20 /* Font Style */
+{
+ font-family: 'MS Sans Serif', 'Geneva', sans-serif;
+ color: #808080;
+}
+/* ========== Para Styles ========== */
+p,ul,ol /* Paragraph Style */
+{
+ text-align: left;
+ text-indent: 0px;
+ padding: 0px 0px 0px 0px;
+ margin: 0px 0px 0px 0px;
+}
+.rvps1 /* Centered */
+{
+ text-align: center;
+}
+.rvps2 /* Paragraph Style */
+{
+ background: #9fbed0;
+ padding: 5px 5px 2px 5px;
+ margin: -5px -5px 18px -5px;
+}
+.rvps3 /* Paragraph Style */
+{
+ text-align: center;
+ background: #e4e4e4;
+ margin: 20px 0px 0px 0px;
+}
+--></style>
+<script type="text/javascript">if(top.frames.length == 0) { top.location.href="../start_here.htm?Instructions.html"; }</script>
+<meta name="generator" content="HelpNDoc Standard Edition"></head>
+<body>
+
+<p class=rvps2><span class=rvts19>Upgrade Instructions</span></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=1><span class=rvts11>Creating a Backup</span>
+<br><span class=rvts10></span>
+<br>Before you continue you must create a backup of your OneOrZero AIMS database and installation directory. 
+<br>
+<br>In addition to backing up your database and installation directory you need to take a copy of your configuration files as you may need to restore settings.&nbsp; The configuration files that should be copied are located in the following directories (copy the whole directory):
+<br>
+<br>&lt;aims install directory&gt;/configuration
+<br>&lt;aims writeable directory&gt;/configuration
+<br>&lt;aims writeable directory&gt;/applications/oneorzerohelpdesk/configuration
+<br>&lt;aims writeable directory&gt;/applications/oneorzerotimemanager/configuration</li>
+<li value=2>&lt;aims writeable directory&gt;/applications/oneorzeroknowledgebase/configuration
+<br>
+<br><br></li>
+<li value=3><span class=rvts11>Downloading The OneOrZero AIMS</span>
+<br><span class=rvts10></span>
+<br>The OneOrZero AIMS zip file (compressed installation files) is available in the members download area which you can find here: <a class=rvts12 href="http://www.oneorzero.com/index.php?controller=main_membership&option=member_downloads" target="_blank">http://www.oneorzero.com/index.php?controller=main_membership&amp;option=member_downloads</a>
+<br><br></li>
+<li value=4><span class=rvts11>Extracting (Unzipping) The OneOrZero AIMS Package</span>
+<br><span class=rvts10></span>
+<br>As the OneOrZero AIMS package is a zip file you will need a program such as WinZip or 7-Zip to extract or un-compress the file.&nbsp; 
+<br>
+<br>You will need to extract the contents of the zip file to the location on your web server where your existing OneOrZero AIMS files are stored (also called the document root of your web server).&nbsp;&nbsp;&nbsp; You should be prompted to overwrite existing files.
+<br><br></li>
+</ol>
+<p><br></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=5><span class=rvts11>Upgrading the OneOrZero AIMS Database</span>
+<br><span class=rvts10></span>
+<br><span class=rvts15>This step only needs to be completed if the</span><span class=rvts18> README.txt</span><span class=rvts15> file included in the OneOrZero AIMS zip file states the version requires a database upgrade.&nbsp; If no upgrade is required there will be no upgrade.php file in your OneOrZero AIMS zip file.</span>
+<br><span class=rvts10></span>
+<br>You need to run the <span class=rvts10>upgrade.php</span> script which is found in the OneOrZero AIMS <span class=rvts10>setup</span> directory.&nbsp; 
+<br>
+<br>To open the setup folder you may find to access the OneOrZero AIMS website you will have to enter a slightly different address in your web browser, depending on how you extracted the files to your web server:
+<br>
+<br><span class=rvts10>www.yourdomain.com/oozaims/setup/upgrade.php</span> (extracting to a directory in your web servers document root) or <span class=rvts10>www.yourdomain.com/setup/upgrade.php</span> (extracting the contents to your document root)
+<br>
+<br>The upgrade script will request you complete a backup before continuing - please do so before continuing.&nbsp; 
+<br>
+<br>Before starting the upgrade ensure you are upgrading from your old database version to you new database version.
+<br>
+<br>To complete the backup click the '<span class=rvts13>Click Here To Begin Upgrade' </span>URL.
+<br>
+<br>Ensure no errors are presented before continuing.
+<br>
+<br><img border=0 alt="" hspace=1 vspace=1 src="img_8.jpg">
+<br><br></li>
+</ol>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<br>
+<br><br></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=6><span class=rvts11>Version Specific Instructions</span>
+<br><span class=rvts10></span>
+<br>Read the version specific instructions and complete the steps associated with the version you are upgrading to. 
+<br>
+<br>Version Specific Information For:
+<br><a class=rvts17 href="VersionSpecificInstructions.html#1.2"></a>
+<br><a class=rvts17 href="VersionSpecificInstructions.html#2.1">OneOrZero AIMS Version 2.1</a>
+<br><a class=rvts17 href="VersionSpecificInstructions.html#2.0">OneOrZero AIMS Version 2.0</a>
+<br><a class=rvts17 href="VersionSpecificInstructions.html#1.1">OneOrZero AIMS Version 1.1.0</a>
+<br>
+<br>Carry out steps 6 through 8 on this page to complete the upgrade process.</li>
+</ol>
+<p> &nbsp; &nbsp; &nbsp; &nbsp;</p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=7><span class=rvts11>Flushing the Theme Cache</span>
+<br><span class=rvts10></span>
+<br>This step assumes you have the setting '<span class=rvts13>Cache Rendered Template Files'</span> set to <span class=rvts10>On</span> in the <span class=rvts13>Administration &gt; System Settings &gt; AIMS Server Settings </span>page however should be completed regardless.
+<br>
+<br>Open your &lt;aims writeable directory&gt;/themes/&lt;theme name&gt;/cache directory and delete any files in the folder.&nbsp; The &lt;theme name&gt; refers to the theme or themes you use in your environment.&nbsp; By default the theme name is <span class=rvts13>oneorzero.</span>
+<br><span class=rvts13></span>
+<br>If you are unsure of the location of your writable directory, open the <span class=rvts13>Administration &gt; System Settings &gt; AIMS Server Settings </span>page and review the <span class=rvts13>Application Configuration and Cache Writeable Directory </span>setting.
+<br>
+<br><span class=rvts16>*Note: Failure to remove cached files will mean any theme updates will not be shown in your system.</span></li>
+</ol>
+<p><br></p>
+<ol style="text-indent: 0px; margin-left: 24px; list-style-position: outside;">
+<li value=8><span class=rvts11>Remove the Setup Directory</span>
+<br><span class=rvts11></span>
+<br>Move or delete the &lt;aims install directory&gt;/<span class=rvts10>setup </span>directory.&nbsp;&nbsp; 
+<br>
+<br><span class=rvts15>*Note: Failure to remove the setup directory will cause the OneOrZero AIMS to halt the login process with a warning.</span>
+<br><span class=rvts11><br></span></li>
+<li value=9><span class=rvts11>Updating OneOrZero AIMS Settings</span>
+<br><span class=rvts10></span>
+<br>After logging into the upgraded OneOrZero AIMS as a <span class=rvts14>OneOrZero Global Administrator</span>, open each of the following settings areas and click <span class=rvts10>Submit</span> to ensure any new settings are applied.&nbsp; You can also choose the new settings options at this stage.&nbsp; Refer to the 'OneOrZero AIMS User and Administrator Manual' for settings information.
+<br>
+<br><br></li>
+</ol>
+<div><table width="100%" border=1 cellpadding=1 cellspacing=0 style="border-color: #000000; border-style: solid;">
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid; background-color: #c0c0c0;">
+<p><span class=rvts10>Settings Page</span></p>
+</td>
+<td style="border-color: #000000; border-style: solid; background-color: #c0c0c0;">
+<p><span class=rvts10>Navigation Path</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>AIMS Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>Administration &gt; System Settings &gt; AIMS Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Outbound Email Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>Administration &gt; System Settings &gt; Outbound Email Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Inbound Email Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>Administration &gt; System Settings &gt; Inbound Email Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>LDAP / Active Directory Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>Administration &gt; System Settings &gt; LDAP / Active Directory Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Auto-Logon Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>Administration &gt; System Settings &gt; Auto-Logon Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Advanced Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>Administration &gt; System Settings &gt; Advanced Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Data Sharing Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>Administration &gt; System Settings &gt; Data Sharing Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>AIMS Server Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>Administration &gt; System Settings &gt; AIMS Server Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Helpdesk Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>OneOrZero Helpdesk &gt; Helpdesk Settings</span></p>
+</td>
+</tr>
+<tr valign=top>
+<td style="border-color: #000000; border-style: solid;">
+<p>Time Manager Settings</p>
+</td>
+<td style="border-color: #000000; border-style: solid;">
+<p><span class=rvts13>OneOrZero Time Manager &gt; Time Manager Settings</span></p>
+</td>
+</tr>
+</table>
+</div>
+<p><span class=rvts11><br></span></p>
+<p class=rvps3><span class=rvts20>Copyright © 2009 - Adam Hall (OneOrZero)</span></p>
+
+</body></html>

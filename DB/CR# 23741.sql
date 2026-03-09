@@ -1,0 +1,1 @@
+INSERT INTO `modules_rules` (`id`, `module_id`, `rule_name`, `rule_slug`, `menu_id`, `action_name`, `template`, `sort`, `type`, `active`, `created_at`, `updated_at`, `created_by`, `updated_by`) VALUES (NULL, '4', 'Bulk Groups To Users', '', '5', 'users/bulk_add_groups_to_users', 'AIMS Options', '120', '1', '1', NULL, NULL, NULL, NULL);

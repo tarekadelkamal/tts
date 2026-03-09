@@ -1,0 +1,3 @@
+ALTER TABLE  `aims_files` CHANGE  `type`  `type` INT( 11 ) NULL DEFAULT NULL COMMENT '''1'' pops sla bulk update;''2'' users bulk active update;''3'' add bulk users and update group,''4'' bulk groups to users,''5'' add bulk tickets,''6'' remove user from groups,''7'' close bulk tickets,''8'' TTS attach,''9'' show status bulk tickets, ''10'' show bulk last comment';
+
+INSERT INTO  `modules_rules` (`module_id` ,`rule_name` ,`rule_slug` ,`menu_id` ,`action_name` ,`template` ,`sort` ,`type` ,`active` )VALUES ( '4',  'Get Last Comment', NULL ,  '5',  'tickets/admin/get_bulk_last_comment/get_last_comment',  'AIMS Options',  '105',  '0',  '1');

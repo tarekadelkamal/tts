@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Published by JAX-WS RI at http://jax-ws.dev.java.net. RI's version is Oracle JAX-WS 2.1.5. -->
+<xs:schema xmlns:tns="http://WSPackage/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://WSPackage/">
+
+<xs:element name="Archive_FCC_Ticket" type="tns:Archive_FCC_Ticket"/>
+
+<xs:element name="Archive_FCC_TicketResponse" type="tns:Archive_FCC_TicketResponse"/>
+
+<xs:element name="Check_Ticket_Status" type="tns:Check_Ticket_Status"/>
+
+<xs:element name="Check_Ticket_StatusResponse" type="tns:Check_Ticket_StatusResponse"/>
+
+<xs:element name="Close_FCC_CustomerNoAnswer" type="tns:Close_FCC_CustomerNoAnswer"/>
+
+<xs:element name="Close_FCC_CustomerNoAnswerResponse" type="tns:Close_FCC_CustomerNoAnswerResponse"/>
+
+<xs:element name="Close_FCC_Ticket" type="tns:Close_FCC_Ticket"/>
+
+<xs:element name="Close_FCC_TicketResponse" type="tns:Close_FCC_TicketResponse"/>
+
+<xs:element name="Create_FCC_Ticket" type="tns:Create_FCC_Ticket"/>
+
+<xs:element name="Create_FCC_TicketResponse" type="tns:Create_FCC_TicketResponse"/>
+
+<xs:element name="Create_FCC_Ticket_Comportal" type="tns:Create_FCC_Ticket_Comportal"/>
+
+<xs:element name="Create_FCC_Ticket_ComportalResponse" type="tns:Create_FCC_Ticket_ComportalResponse"/>
+
+<xs:element name="Create_Forced_Ticket" type="tns:Create_Forced_Ticket"/>
+
+<xs:element name="Create_Forced_TicketResponse" type="tns:Create_Forced_TicketResponse"/>
+
+<xs:element name="Interrupt_FCC_Ticket" type="tns:Interrupt_FCC_Ticket"/>
+
+<xs:element name="Interrupt_FCC_TicketResponse" type="tns:Interrupt_FCC_TicketResponse"/>
+
+<xs:element name="ReOpen_FCC_Ticket" type="tns:ReOpen_FCC_Ticket"/>
+
+<xs:element name="ReOpen_FCC_TicketResponse" type="tns:ReOpen_FCC_TicketResponse"/>
+
+<xs:element name="Update_FCC_Ticket_Note" type="tns:Update_FCC_Ticket_Note"/>
+
+<xs:element name="Update_FCC_Ticket_NoteResponse" type="tns:Update_FCC_Ticket_NoteResponse"/>
+
+<xs:complexType name="Interrupt_FCC_Ticket">
+<xs:sequence>
+<xs:element name="FCC_Ticket_Number" type="xs:string" minOccurs="0"/>
+<xs:element name="Close_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Interrupt_FCC_TicketResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Create_FCC_Ticket_Comportal">
+<xs:sequence>
+<xs:element name="Telelphone_Number" type="xs:string" minOccurs="0"/>
+<xs:element name="City_Code" type="xs:string" minOccurs="0"/>
+<xs:element name="Notes" type="xs:string" minOccurs="0"/>
+<xs:element name="Fault_Code" type="xs:string" minOccurs="0"/>
+<xs:element name="Complain_Side_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Create_FCC_Ticket_ComportalResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Close_FCC_Ticket">
+<xs:sequence>
+<xs:element name="FCC_Ticket_Number" type="xs:string" minOccurs="0"/>
+<xs:element name="Close_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Close_FCC_TicketResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Create_Forced_Ticket">
+<xs:sequence>
+<xs:element name="Telelphone_Number" type="xs:string" minOccurs="0"/>
+<xs:element name="City_Code" type="xs:string" minOccurs="0"/>
+<xs:element name="Notes" type="xs:string" minOccurs="0"/>
+<xs:element name="Fault_Code" type="xs:string" minOccurs="0"/>
+<xs:element name="ADSL_Frame" type="xs:string" minOccurs="0"/>
+<xs:element name="Pop" type="xs:string" minOccurs="0"/>
+<xs:element name="DSLAM_Type" type="xs:string" minOccurs="0"/>
+<xs:element name="TTS_Ticket_Number" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Create_Forced_TicketResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Check_Ticket_Status">
+<xs:sequence>
+<xs:element name="FCC_Ticket_Number" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Check_Ticket_StatusResponse">
+<xs:sequence>
+<xs:element name="Ticket_Status" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Archive_FCC_Ticket">
+<xs:sequence>
+<xs:element name="FCC_Ticket_Number" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Archive_FCC_TicketResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Create_FCC_Ticket">
+<xs:sequence>
+<xs:element name="Telelphone_Number" type="xs:string" minOccurs="0"/>
+<xs:element name="City_Code" type="xs:string" minOccurs="0"/>
+<xs:element name="Notes" type="xs:string" minOccurs="0"/>
+<xs:element name="Fault_Code" type="xs:string" minOccurs="0"/>
+<xs:element name="ADSL_Frame" type="xs:string" minOccurs="0"/>
+<xs:element name="Pop" type="xs:string" minOccurs="0"/>
+<xs:element name="DSLAM_Type" type="xs:string" minOccurs="0"/>
+<xs:element name="TTS_Ticket_Number" type="xs:string" minOccurs="0"/>
+<xs:element name="Mobile_No" type="xs:string" minOccurs="0"/>
+<xs:element name="Sec_Tel_No" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Create_FCC_TicketResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Update_FCC_Ticket_Note">
+<xs:sequence>
+<xs:element name="FCC_Ticket_Number" type="xs:string" minOccurs="0"/>
+<xs:element name="New_Notes" type="xs:string" minOccurs="0"/>
+<xs:element name="Sec_Tel_No" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Update_FCC_Ticket_NoteResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ReOpen_FCC_Ticket">
+<xs:sequence>
+<xs:element name="FCC_Ticket_Number" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ReOpen_FCC_TicketResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Close_FCC_CustomerNoAnswer">
+<xs:sequence>
+<xs:element name="FCC_Ticket_Number" type="xs:string" minOccurs="0"/>
+<xs:element name="Close_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="Close_FCC_CustomerNoAnswerResponse">
+<xs:sequence>
+<xs:element name="Status_Code" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

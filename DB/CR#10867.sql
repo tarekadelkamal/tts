@@ -1,0 +1,15 @@
+TRUNCATE table aims_Zones; 
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (1, 'Alex');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (2, 'Alex-GOV');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (3, 'Daqahlia');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (4, 'East Cairo');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (5, 'Giza');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (6, 'Gov-East Delta');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (7, 'Gov-Modn El Qanah');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (8, 'Gov-Shamal El Saed');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (9, 'Gov-Wast Delta');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (10, 'New Cairo');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (11, 'Upper Egypt');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (12, 'West Cairo');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (13, 'SDM-Alex');
+INSERT INTO `aims_Zones` (`Id`, `zone`) VALUES (14, 'SDM-Cairo');

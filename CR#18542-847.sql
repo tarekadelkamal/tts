@@ -1,0 +1,1 @@
+INSERT INTO `aims_fieldsmapping` (`fieldName` ,`key` ,`value`)VALUES ('faultCode', '78', 'Dual Visit');

@@ -1,0 +1,1 @@
+delete from aims_groups where group_id=446

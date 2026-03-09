@@ -1,0 +1,1 @@
+ALTER TABLE `aims_items` DROP `BSS_User_security`;

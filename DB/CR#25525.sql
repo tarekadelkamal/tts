@@ -1,0 +1,1 @@
+ALTER TABLE `aims_items` ADD `creator_group` varchar(100) NULL; 

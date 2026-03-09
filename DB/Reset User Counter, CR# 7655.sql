@@ -1,0 +1,1 @@
+Update aims_users SET assignCounter=0

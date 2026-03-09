@@ -1,0 +1,34 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+/*
+|--------------------------------------------------------------------------
+| Base Site URL
+|--------------------------------------------------------------------------
+|
+| URL to your CodeIgniter root. Typically this will be your base URL,
+| WITH a trailing slash:
+|
+|	http://example.com/
+|
+| WARNING: You MUST set this value!
+|
+| If it is not set, then CodeIgniter will try guess the protocol and path
+| your installation, but due to security concerns the hostname will be set
+| to $_SERVER['SERVER_ADDR'] if available, or localhost otherwise.
+| The auto-detection mechanism exists only for convenience during
+| development and MUST NOT be used in production!
+|
+| If you need to allow multiple domains, remember that this file is still
+| a PHP script and you can easily do that on your own.
+|
+*/
+$config['base_url'] = 'http://localhost/AMS-TTS/';
+
+$config['ams_group_id'] = '417';
+
+$config['ticket_ws_wsdl'] = 'http://tts-mysql/ws_tickets.php?wsdl';
+
+$config['update_ticket_ws_wsdl'] = 'http://tts-mysql/UpdateTicketsTTS.php?wsdl';
+
+$config['user_ws_wsdl'] = 'http://tts-mysql/ws_users.php?wsdl';

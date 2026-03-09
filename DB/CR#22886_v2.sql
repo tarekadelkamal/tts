@@ -1,0 +1,1 @@
+update report_parameters set SDM = NULL where id = '2';

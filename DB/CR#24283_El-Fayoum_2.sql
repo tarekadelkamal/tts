@@ -1,0 +1,1 @@
+SELECT count(item_id) as Count FROM aims_items where areacode = '84' AND custom_field_3 != 'Closed';

@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_item_attachments` ADD  `type` VARCHAR( 20 ) NOT NULL DEFAULT  'TTS';

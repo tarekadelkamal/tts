@@ -1,0 +1,1 @@
+INSERT INTO  `modules_rules` (`module_id`, `rule_name`, `menu_id`, `action_name`, `template`, `sort`, `type`, `active`) VALUES ('4', 'Get count of tickets failure', '5', 'fcc/admin/Monitor/get_count_tickets_failure', 'AIMS Options', '230', '1', '1');

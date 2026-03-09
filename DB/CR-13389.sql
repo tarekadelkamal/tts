@@ -1,0 +1,1 @@
+Update aims_items SET  custom_field_13='Other' WHERE custom_field_19='ADSL' AND (custom_field_13='' OR custom_field_13 IS NULL OR custom_field_13='Please select') AND custom_field_3!='Closed';

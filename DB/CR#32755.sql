@@ -1,0 +1,78 @@
+  
+-- Step 1: Insert a new user into the aims_users table
+INSERT INTO `aims_users`(
+    `first_name`, 
+    `last_name`, 
+    `user_name`, 
+    `email`, 
+    `pager_email`, 
+    `password`, 
+    `office`, 
+    `phone`, 
+    `theme`, 
+    `secret_question`, 
+    `secret_answer`, 
+    `lastactive`, 
+    `language`, 
+    `time_offset`, 
+    `title`, 
+    `address`, 
+    `city`, 
+    `state_province`, 
+    `zip_postal`, 
+    `country`, 
+    `website`, 
+    `other`, 
+    `show_header`, 
+    `show_graphics`, 
+    `home_controller`, 
+    `home_controller_name`, 
+    `role`, 
+    `settings`, 
+    `online`, 
+    `assignCounter`, 
+    `TeamLeader`, 
+    `assignedStatuses`, 
+    `assignedGroup`
+) VALUES (
+    'RPA', 
+    'Admin', 
+    'RPA.admin', 
+    'RPA@te.eg', 
+    NULL, 
+    'e10adc3949ba59abbe56e057f20f883e', 
+    NULL, 
+    '', 
+    'oneorzero', 
+    '', 
+    '', 
+    '0', 
+    'English', 
+    '0', 
+    NULL, 
+    '', 
+    '', 
+    '', 
+    '', 
+    '', 
+    '', 
+    '', 
+    'Yes', 
+    'Yes', 
+    'app_oneorzerohelpdesk_main', 
+    'OneOrZero Help Desk', 
+    5, 
+    '{SHOW-HIDE=TRUE}', 
+    0, 
+    0, 
+    1, 
+    NULL, 
+    2
+);
+
+-- Step 2: Retrieve the user_id of the newly inserted user
+SELECT user_id INTO @rpa_user FROM aims_users WHERE user_name = 'RPA.admin';
+
+-- Step 3: Insert a new record into integration_source_user_action table using the retrieved user_id
+INSERT INTO `integration_source_user_action`(`integration_source`, `user_action`) 
+VALUES ('RPA', @rpa_user);

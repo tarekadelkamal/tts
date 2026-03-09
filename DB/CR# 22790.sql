@@ -1,0 +1,1 @@
+ALTER TABLE `aims_items` CHANGE `custom_field_54` `custom_field_54` VARCHAR( 15 ) NULL;

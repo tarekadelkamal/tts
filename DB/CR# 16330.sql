@@ -1,0 +1,8 @@
+CREATE TABLE `aims_files` (
+`id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY ,
+`user_id` INT NOT NULL ,
+`filename` VARCHAR( 255 ) NOT NULL ,
+`active` TINYINT NOT NULL DEFAULT '1',
+`created` DATETIME NOT NULL ,
+`modified` DATETIME NULL
+) ENGINE = INNODB

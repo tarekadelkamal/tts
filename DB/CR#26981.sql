@@ -1,0 +1,5 @@
+ALTER TABLE aims_Pops_Zone
+ADD universal SMALLINT  UNSIGNED  NULL  DEFAULT 0 ;
+go
+ALTER TABLE aims_Pops_Zone
+ADD area_code SMALLINT  UNSIGNED   NULL  DEFAULT 0 ;

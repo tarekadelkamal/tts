@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_users` ADD  `assignedGroup` INT NOT NULL ;

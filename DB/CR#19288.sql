@@ -1,0 +1,2 @@
+INSERT INTO `aims_groups` (`group_id` ,`group_name` ,`description` ,`role` ,`sendSMS` ,`automaticAssign` ,`maxTickets`)
+VALUES ('420', 'Field Support Supers', 'Field Support Supers', '3', 'no', '0', '5'); 

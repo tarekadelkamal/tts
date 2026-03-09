@@ -1,0 +1,1 @@
+DELETE * from transfer_ticket_date where flag=1

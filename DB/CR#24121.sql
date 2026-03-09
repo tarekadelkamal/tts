@@ -1,0 +1,74 @@
+ALTER TABLE `report_parameters`
+ADD COLUMN `template_id` VARCHAR(150) NULL DEFAULT NULL AFTER `FCC`;
+
+CREATE TABLE `templates` (
+`id`  int NOT NULL AUTO_INCREMENT ,
+`name`  varchar(255) NOT NULL ,
+`active`  tinyint(4) NULL DEFAULT 1 ,
+`created_at`  int(11) NULL ,
+`created_by`  mediumint(9) NULL ,
+`updated_at`  int(11) NULL ,
+`updated_by`  mediumint(9) NULL ,
+PRIMARY KEY (`id`)
+);
+  
+INSERT INTO `templates` (`id`, `name`, `active`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES 
+(1, 'Comment Maintenance Report', 1, NULL, NULL, NULL, NULL),
+(2, 'Comment Maintenance visit', 1, NULL, NULL, NULL, NULL),
+(3, 'Comment Pending FCC', 1, NULL, NULL, NULL, NULL),
+(4, 'Comment Returned from FCC', 1, NULL, NULL, NULL, NULL),
+(5, 'Comment maintenance TE', 1, NULL, NULL, NULL, NULL),
+(6, 'Comment Pending Fixing TE-IU', 1, NULL, NULL, NULL, NULL),
+(7, 'Comment Pro-Active Project', 1, NULL, NULL, NULL, NULL),
+(8, 'SMS', 1, NULL, NULL, NULL, NULL);
+
+ALTER TABLE `aims_sms_templet` 
+ADD COLUMN `template_id` INT(10) NULL DEFAULT NULL AFTER `problemType`;
+
+UPDATE aims_sms_templet SET template_id = CASE 
+WHEN ( type = 'Commnet Maintenance Report') 
+THEN '1'
+WHEN (type = 'Commnet Maintenance visit') 
+THEN '2'
+WHEN (type = 'Commnet Pending FCC') 
+THEN '3'
+WHEN (type = 'Commnet Returned from FCC') 
+THEN '4'
+WHEN (type = 'Commnet maintenance TE') 
+THEN '5'
+WHEN (type = 'Commnet Pending Fixing TE-IU') 
+THEN '6'
+WHEN (type = 'Comment Pro-Active Project') 
+THEN '7'
+WHEN (type = 'SMS') 
+THEN '8'
+ELSE
+template_id
+END;
+
+UPDATE report_parameters SET template_id = CASE 
+WHEN ( id = '1' OR id = '3') 
+THEN '{"0": "1"}'
+WHEN ( id = '5') 
+THEN '{"0": "4"}'
+WHEN (id = '2') 
+THEN '{"0": "5"}'
+WHEN (id = '4') 
+THEN '{"0": "3"}'
+WHEN (id = '6' OR id = '7' OR id = '8') 
+THEN '{"0": "2"}'
+WHEN (id = '9') 
+THEN '{"0": "7"}'
+ELSE
+template_id
+END;
+
+
+update group_statuses
+set status = CONCAT(LEFT(status, CHAR_LENGTH(status) -1),',"426":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open"}}');
+
+INSERT INTO `group_statuses` (`group_id`, `status`, `active`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES
+(426, '{"33":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"waiting for reseller response","11":"Returned From FCC","12":"Pending FCC","13":"Re-open","14":"Waiting for Researchs"},"40":{"0":"Open","1":"Re-Open","2":"In Progress"},"416":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research","14":"Dual Visit","15":"Pending FCC Not Created","16":"Pending FCC Created"},"20":{"0":"Open"},"49":{"0":"In Progress"},"15":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"300":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"18":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"31":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"413":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"421":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"407":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"404":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"403":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"48":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"405":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"401":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"408":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"409":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"23":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"414":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"420":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"37":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"34":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"39":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"400":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"29":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"410":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},
+"2":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},
+"3":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"4":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"406":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"411":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"26":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"42":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"412":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"200":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"415":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},"51":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting for Research"},
+"426":{"0":"Open","1":"Closed","2":"Waiting for response","3":"In Progress","4":"Waiting for customer","5":"No answer - SMS sent","6":"Visit performed - tech problem","7":"Visit schedule","8":"Pending Fixing TE problem","9":"call back","10":"Returned From FCC","11":"Pending FCC","12":"Re-open","13":"Waiting For customer confirmation","14":"unsuccessful visit"}}', 1, NULL, NULL, NULL, NULL);

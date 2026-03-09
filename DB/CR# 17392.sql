@@ -1,0 +1,1 @@
+UPDATE aims_sms_templet SET problemType = '' WHERE problemType = 'Please Select';

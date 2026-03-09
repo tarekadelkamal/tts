@@ -1,0 +1,1 @@
+update aims_users set show_header='Yes' , show_graphics='Yes'

@@ -1,0 +1,51 @@
+DELETE FROM aims_Pops_Zone where pop_type = '2' LIMIT 13;
+
+
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('41','MINYAELGEDIDA...MN', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('42','SMARTVILLAGEHEADQUARTER', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('43','CAIROFESTIVALCITY', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('9','RAYHANA', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('10','Kattamia dunes', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('11','Moqattam', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('12','MADENTY', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('13','Orabi3', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('14','MAADI2', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('15','ALBATU4', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('16','Souk ElGomla', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('17','Shamal Elmostasmereen', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('18','Kattamia residence', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('19','Smart Village', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('20','DAMACPARK', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('21','MOQATTAM2_2...C', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('22','SHEIKHZAYED2', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('23','6-Oct-04', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('24','REHAB', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('25','ALFMASNAAGPONUNIT70', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('26','ALFMASNAAGPONUNIT71', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('27','CITYCENTER', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('44','SHEIKHZAYED', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('1','tagamoa khames', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('2','Pyramids Hills', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('3','Diar Elnargess', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('4','Kattameya', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('5','Meadows', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('6','Auto', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('7','PHD', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('8','El Baroon', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('28','Shik zayed 3', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('29','DABAAH', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('30','SHOROUK2', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('31','Ganop el Mostasmerrin', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('32','GALALAGPON', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('33','SHEIKHZAYED1CABIN44', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('34','2-Oct', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('35','Sunset EL Remaya Cabin', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('36','BAHEEG', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('37','SIDIKREER', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('38','SIDIABDELRAHMAN', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('39','KINGY', '2');
+INSERT INTO  `aims_Pops_Zone` (`POPId`, `POPName`, `pop_type`) VALUES ('40','NOZHA3', '2');
+
+
+UPDATE aims_Pops_Zone SET Zone = '2' , FCC = '1' WHERE pop_type = 2;
+UPDATE aims_Pops_Zone SET FCC = '0' WHERE pop_type = 2 AND POPId = '33';

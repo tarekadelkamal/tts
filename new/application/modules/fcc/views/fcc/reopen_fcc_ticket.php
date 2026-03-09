@@ -1,0 +1,12 @@
+<web:reopenFCCTicketRequest>
+         <msgRqHdr>
+            <RqUID><?=$RqUID?></RqUID>
+            <ChannelId>FCC</ChannelId>
+            <!--Optional:-->
+            <ClientDt>?</ClientDt>
+         </msgRqHdr>
+         <ticketId>
+            <id><?=$fcc_id?></id>
+            <systemId>FCC</systemId>
+         </ticketId>
+</web:reopenFCCTicketRequest> 

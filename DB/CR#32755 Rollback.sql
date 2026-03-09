@@ -1,0 +1,1 @@
+DELETE FROM aims_users WHERE user_name = 'RPA.admin'

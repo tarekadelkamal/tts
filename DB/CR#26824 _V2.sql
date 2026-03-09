@@ -1,0 +1,1 @@
+UPDATE `menus` SET `action`='quick_launch' WHERE (`id`='1')

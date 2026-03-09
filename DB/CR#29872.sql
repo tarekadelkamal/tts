@@ -1,0 +1,1 @@
+update aims_Pops_Zone set SDM='1',FCC='1' where pop_type=2;

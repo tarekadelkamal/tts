@@ -1,0 +1,1 @@
+INSERT INTO `templates` (`name`, `active`) VALUES ('Comment FO-Fiber FTTH', '1');

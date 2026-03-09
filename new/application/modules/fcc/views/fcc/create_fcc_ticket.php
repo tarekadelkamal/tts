@@ -1,0 +1,45 @@
+<web:createFCCTicketRequest>
+         <msgRqHdr>
+            <RqUID><?=$RqUID?></RqUID>
+            <ChannelId>FCC</ChannelId>
+            <!--Optional:-->
+            <ClientDt>?</ClientDt>
+         </msgRqHdr>
+         <ticketInfo>
+            <ticketId>
+               <id><?=$item_id?></id>
+               <systemId>FCC</systemId>
+            </ticketId>
+            <subscriberId>
+               <!--You have a CHOICE of the next 2 items at this level-->
+               <adslPhoneNumber>
+                  <areaCode><?=$areacode?></areaCode>
+                  <localNumber><?=$adsl_no?></localNumber>
+               </adslPhoneNumber>
+               <customerNumber>?</customerNumber>
+            </subscriberId>
+            <!--Optional:-->
+            <ticketTitle>?</ticketTitle>
+            <ticketDescription><![CDATA[<?=$ticket_desc?>]]></ticketDescription>
+            <problemType><![CDATA[<?=$problem_type?>]]></problemType>
+            <!--Optional:-->
+            <ticketStatus>?</ticketStatus>
+            <!--Optional:-->
+            <ticketSource>?</ticketSource>
+            <!--Optional:-->
+            <dslamPortInfo>
+               <exchangeId><?=$pop_id?></exchangeId>
+               <dslamNo>?</dslamNo>
+               <cardNo>?</cardNo>
+               <portNo>?</portNo>
+               <frame><![CDATA[<?=$frame?>]]></frame>
+               <dslamType><![CDATA[<?=$dslam_type?>]]></dslamType>
+            </dslamPortInfo>
+              <MobileNo><![CDATA[<?=$primary_moblie_no?>]]></MobileNo>
+            <SecondaryTelephoneNo><![CDATA[<?=$secondary_mobile_no?>]]></SecondaryTelephoneNo>
+           
+         </ticketInfo>
+		 <LineId><![CDATA[<?=$LineId?>]]></LineId>
+		 <Customer_Segment><![CDATA[<?=$Customer_Segment?>]]></Customer_Segment>
+		 <Detractor_Flag><![CDATA[<?=$Detractor_Flag?>]]></Detractor_Flag>
+</web:createFCCTicketRequest> 

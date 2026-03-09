@@ -1,0 +1,96 @@
+so three rules sister
+
+1. milliseconds go to 999, and other numbers go to 59
+
+2. always make milliseconds 00 the first two digits
+100 - 200 - 300 - 400 ..... 900  for the milliseconds
+
+just few notes....
+
+the milliseconds
+    the milliseconds has 3 digits this goes up to 999
+all the rest are "seconds" and minutes and hours
+
+all of them go to 59
+
+then start again from 01 or 00
+
+there are some cases where it's just a bit complicated
+
+for exaxmple
+ 
+you have the number: if you go down to the middle of the surah or the end the number get higher
+
+like:line 77     00:07:12,180 << This means "7 minutes" - "12 seconds" - "800 milliseconds"
+                    07:12,180
+now if you want to fix this....you will do
+07:11:800 because the milliseconds is 180
+so if you want to bring back.. the secnods will go back 1 number too
+you got it
+
+another more complex example like:
+00:12:01:120
+if you want to bring this back
+let's say you want to bring it back 300 milliseconds
+it becomes  11:59:800b so you got it
+
+last note ukhtee
+ALWAYS... keep the milliseconds to hve 00
+on the first two digits
+
+like don't do something like
+ 00:00:08,321
+ 00:00:08,300
+or
+ 00:00:08,400
+ which ever is more accurate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+00:12:01:120
+00:12:00:

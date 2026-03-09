@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_groups` ADD  `maxTickets` INT( 2 ) NOT NULL ;

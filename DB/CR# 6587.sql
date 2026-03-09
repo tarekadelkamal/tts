@@ -1,0 +1,1 @@
+DELETE FROM aims_custom_field_menu_values WHERE custom_field_id='0'

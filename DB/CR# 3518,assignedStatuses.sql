@@ -1,0 +1,1 @@
+ALTER TABLE  `aims_users` ADD  `assignedStatuses` VARCHAR( 255 ) NOT NULL ;
